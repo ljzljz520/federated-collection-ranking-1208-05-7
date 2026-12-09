@@ -1,0 +1,59 @@
+{
+  "query": "青铜饕餮纹鼎",
+  "threshold": 0.2,
+  "target_item": "M2-10337",
+  "target_museum": "M2",
+  "baseline_pre_ids": [
+    "M2-10337",
+    "M3-46352",
+    "M4-08831",
+    "M4-48054",
+    "M3-28639"
+  ],
+  "baseline_post_ids": [
+    "M3-46352",
+    "M4-08831",
+    "M4-48054",
+    "M3-28639",
+    "M1-03960"
+  ],
+  "pre_board_ids": [
+    "M2-10337",
+    "M3-46352",
+    "M4-08831",
+    "M4-48054",
+    "M3-28639"
+  ],
+  "post_board_ids": [
+    "M3-46352",
+    "M4-08831",
+    "M4-48054",
+    "M3-28639",
+    "M1-03960"
+  ],
+  "evicted_immediately": true,
+  "board_alive_during_recompute": true,
+  "stale_accepted": false,
+  "stale_dropped": 1,
+  "generations": {
+    "M1": 1,
+    "M2": 2,
+    "M3": 1,
+    "M4": 1
+  },
+  "compute_calls": {
+    "M1": 1,
+    "M2": 2,
+    "M3": 1,
+    "M4": 1
+  },
+  "checks": {
+    "撤展前联邦榜==基准": true,
+    "撤件立即让位": true,
+    "重算期间待定榜不等待": true,
+    "迟到旧返回被丢弃": true,
+    "撤展后联邦榜==基准": true,
+    "断线馆代次升到v2": true,
+    "其余馆未重跑": true
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "query": "青铜饕餮纹鼎",
+  "baseline_ids": [
+    "M2-10337",
+    "M3-46352",
+    "M4-08831",
+    "M4-48054",
+    "M3-28639"
+  ],
+  "result": {
+    "query_id": "5b627306f349",
+    "text": "青铜饕餮纹鼎",
+    "threshold": 0.2,
+    "complete": true,
+    "sealed_at": "2026-12-09T16:12:47+0000",
+    "selected": [
+      {
+        "item_id": "M2-10337",
+        "museum_id": "M2",
+        "museum": "西泠博物馆",
+        "seq": 10337,
+        "title": "唐代玉璧·10337",
+        "score": 0.5528848447647761
+      },
+      {
+        "item_id": "M3-46352",
+        "museum_id": "M3",
+        "museum": "南华博物馆",
+        "seq": 46352,
+        "title": "汉代拓片册·46352",
+        "score": 0.5395416536230186
+      },
+      {
+        "item_id": "M4-08831",
+        "museum_id": "M4",
+        "museum": "北辰博物馆",
+        "seq": 8831,
+        "title": "隋代拓片册·08831",
+        "score": 0.5218879732638015
+      },
+      {
+        "item_id": "M4-48054",
+        "museum_id": "M4",
+        "museum": "北辰博物馆",
+        "seq": 48054,
+        "title": "战国鎏金佛像·48054",
+        "score": 0.5181061402763589
+      },
+      {
+        "item_id": "M3-28639",
+        "museum_id": "M3",
+        "museum": "南华博物馆",
+        "seq": 28639,
+        "title": "隋代鎏金佛像·28639",
+        "score": 0.4876530949895823
+      }
+    ],
+    "seats": [
+      {
+        "seat_id": "M1",
+        "name": "东华博物馆",
+        "status": "done",
+        "generation": 1,
+        "match_count": 2689,
+        "stale_dropped": 0
+      },
+      {
+        "seat_id": "M2",
+        "name": "西泠博物馆",
+        "status": "done",
+        "generation": 1,
+        "match_count": 2800,
+        "stale_dropped": 0
+      },
+      {
+        "seat_id": "M3",
+        "name": "南华博物馆",
+        "status": "done",
+        "generation": 1,
+        "match_count": 2793,
+        "stale_dropped": 0
+      },
+      {
+        "seat_id": "M4",
+        "name": "北辰博物馆",
+        "status": "done",
+        "generation": 1,
+        "match_count": 2728,
+        "stale_dropped": 0
+      }
+    ]
+  }
+}

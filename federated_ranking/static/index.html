@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>联合检索榜 · 四馆联查</title>
+<style>
+:root{--ink:#1f2733;--mut:#6b7686;--line:#e3e8ef;--bg:#f6f8fb;--card:#fff;--accent:#2f6fed}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.6 "PingFang SC","Microsoft YaHei",system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+header{padding:20px 28px 12px}
+h1{font-size:20px;margin:0}
+.sub{color:var(--mut);font-size:12px;margin-top:4px}
+main{padding:0 28px 40px;max-width:1180px}
+section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin-top:16px}
+h2{font-size:15px;margin:0 0 10px}
+.search{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+input[type=text]{flex:1;min-width:240px;padding:9px 12px;border:1px solid var(--line);border-radius:8px;font-size:14px}
+input[type=number]{width:76px;padding:7px 8px;border:1px solid var(--line);border-radius:8px}
+button{padding:9px 16px;border:0;border-radius:8px;background:var(--accent);color:#fff;cursor:pointer;font-size:14px}
+button.ghost{background:#eef2f8;color:var(--ink);padding:5px 10px;font-size:12px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;width:100%}
+.chip{padding:4px 10px;border:1px solid var(--line);border-radius:999px;cursor:pointer;color:var(--mut);font-size:12px}
+.chip:hover{border-color:var(--accent);color:var(--accent)}
+.pill{font-size:12px;padding:3px 10px;border-radius:999px;vertical-align:2px}
+.pill.wait{background:#fff4d6;color:#8a6d00}
+.pill.ok{background:#e2f6e8;color:#177245}
+.meta{color:var(--mut);font-size:12px;margin:2px 0 10px}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:7px 10px;border-top:1px solid var(--line);font-size:13px}
+th{color:var(--mut);font-weight:500;border-top:0}
+.none{color:var(--mut);text-align:center;padding:18px}
+.seats{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:14px}
+.seat{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:#fcfdfe}
+.seat-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
+.badge{font-size:12px;padding:2px 9px;border-radius:999px;white-space:nowrap}
+.st-pending{background:#fff4d6;color:#8a6d00;animation:pulse 1.1s infinite}
+.st-recomputing{background:#ffe4d1;color:#a04a00;animation:pulse 1.1s infinite}
+.st-done{background:#e2f6e8;color:#177245}
+.st-empty{background:#eceff3;color:#6b7686}
+@keyframes pulse{50%{opacity:.45}}
+.seat-meta{color:var(--mut);font-size:12px;margin-bottom:6px}
+ol.local{list-style:none;margin:0;padding:0}
+ol.local li{display:flex;gap:8px;padding:5px 0;border-top:1px dashed var(--line);font-size:13px;align-items:baseline}
+.rank{width:16px;color:var(--mut)}
+.iid{font-family:ui-monospace,monospace;font-size:12px;color:var(--mut)}
+.ttl{flex:1}
+.sc{font-family:ui-monospace,monospace;font-size:12px}
+.empty-note{color:var(--mut);padding:14px 0;text-align:center;border-top:1px dashed var(--line)}
+.seat-actions{margin-top:10px;display:flex;gap:8px}
+.debug .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.hint{color:var(--mut);font-size:12px;margin-top:8px}
+#toast{position:fixed;right:18px;bottom:18px;background:#222c3a;color:#fff;padding:10px 14px;border-radius:8px;font-size:13px;display:none}
+</style>
+</head>
+<body>
+<header>
+  <h1>联合检索榜</h1>
+  <div class="sub">四馆联查 · 各馆局部前五 + 汇总全局前五 · 检索模型 replay-embed-64d-v1 · 状态实时刷新</div>
+</header>
+<main>
+<section class="search">
+  <input type="text" id="q" placeholder="输入检索词，例如：宋代青瓷莲花盏">
+  <label>匹配阈值 <input type="number" id="threshold" value="0.2" step="0.05" min="0" max="1"></label>
+  <button id="go">联合检索</button>
+  <div class="chips" id="chips"></div>
+</section>
+<section>
+  <h2>全局前五 <span id="boardState" class="pill wait">待检索</span></h2>
+  <div class="meta" id="meta">—</div>
+  <table id="boardTable">
+    <thead><tr><th>#</th><th>藏号</th><th>名称</th><th>馆藏</th><th>模型分</th></tr></thead>
+    <tbody><tr><td colspan="5" class="none">尚未检索</td></tr></tbody>
+  </table>
+</section>
+<section>
+  <h2>各馆局部前五</h2>
+  <div class="seats" id="seats"></div>
+</section>
+<section class="debug">
+  <h2>验收演示 · 断线重算与撤展</h2>
+  <div class="row">
+    <input type="text" id="withdrawId" placeholder="藏号，如 M2-00001" style="max-width:220px">
+    <button id="withdrawBtn">登记撤展并重算</button>
+  </div>
+  <div class="hint">馆席卡片上的「断线 / 重连重算」可模拟馆席断线：旧代次结果立即下榜，只重算该馆席，不等全部馆重跑；迟到的旧返回会被丢弃（看「丢弃过期返回」计数与代次变化）。</div>
+</section>
+</main>
+<div id="toast"></div>
+<script>
+let currentQid = null, timer = null, seatInfo = {};
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const STATUS_CLASS = {pending:'st-pending', recomputing:'st-recomputing', done:'st-done', done_empty:'st-empty'};
+function toast(msg){ const t=$('toast'); t.textContent=msg; t.style.display='block'; setTimeout(()=>t.style.display='none',2600); }
+async function api(path, opts){ const r = await fetch(path, opts); if(!r.ok) throw new Error(await r.text()); return r.json(); }
+async function init(){
+  const qs = await api('/api/queries');
+  $('chips').innerHTML = qs.queries.map(q=>`<span class="chip" data-q="${esc(q)}">${esc(q)}</span>`).join('');
+  document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{$('q').value=c.dataset.q;search();});
+  const st = await api('/api/seats');
+  st.seats.forEach(s=>seatInfo[s.seat_id]=s);
+  renderSeats(null);
+}
+async function search(){
+  const text=$('q').value.trim(); if(!text) return;
+  const threshold=parseFloat($('threshold').value||'0.2');
+  const r = await api('/api/query',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text,threshold})});
+  currentQid=r.query_id; poll();
+}
+function poll(){
+  if(timer) clearTimeout(timer);
+  const tick=async()=>{
+    if(!currentQid) return;
+    const s=await api('/api/query/'+currentQid);
+    render(s);
+    if(!s.done) timer=setTimeout(tick,180);
+  };
+  tick();
+}
+function render(s){
+  $('boardState').textContent = s.done ? '最终榜 · 四馆到齐' : '待定榜 · 有馆仍在路上';
+  $('boardState').className = 'pill '+(s.done?'ok':'wait');
+  $('meta').textContent = `查询「${s.text}」 · 阈值 ${s.threshold} · 耗时 ${s.elapsed_ms} ms`;
+  document.querySelector('#boardTable tbody').innerHTML = s.board.length
+    ? s.board.map((e,i)=>`<tr><td>${i+1}</td><td class="iid">${esc(e.item_id)}</td><td>${esc(e.title)}</td><td>${esc(e.museum)}</td><td class="sc">${e.score.toFixed(4)}</td></tr>`).join('')
+    : `<tr><td colspan="5" class="none">暂无上榜藏品</td></tr>`;
+  renderSeats(s);
+}
+function renderSeats(s){
+  $('seats').innerHTML = Object.keys(seatInfo).map(sid=>{
+    const info=seatInfo[sid];
+    const cur = s ? s.seats.find(x=>x.seat_id===sid) : null;
+    const status = cur ? cur.status : 'pending';
+    const label = cur ? cur.status_label : '等待返回';
+    const meta = cur ? `代次 v${cur.generation} · 匹配 ${cur.match_count==null?'—':cur.match_count} 条 · 丢弃过期返回 ${cur.stale_dropped} 份` : '—';
+    let body='<div class="empty-note">等待返回…</div>';
+    if(cur){
+      if(cur.status==='done') body = cur.top5.length
+        ? `<ol class="local">${cur.top5.map((e,i)=>`<li><span class="rank">${i+1}</span><span class="iid">${esc(e.item_id)}</span><span class="ttl">${esc(e.title)}</span><span class="sc">${e.score.toFixed(4)}</span></li>`).join('')}</ol>`
+        : '<div class="empty-note">已查完 · 无匹配项</div>';
+      else if(cur.status==='done_empty') body='<div class="empty-note">已查完 · 确实无匹配项</div>';
+      else body=`<div class="empty-note">${esc(label)}…</div>`;
+    }
+    return `<div class="seat">
+      <div class="seat-head"><b>${esc(info.name)}</b><span class="badge ${STATUS_CLASS[status]}">${esc(label)}</span></div>
+      <div class="seat-meta">${info.items} 件 · 分 ${info.batch_count} 批 · 尾批 ${info.tail_size} 条 · 延迟 ${info.transport_delay_ms} ms</div>
+      <div class="seat-meta">${meta}</div>
+      ${body}
+      <div class="seat-actions">
+        <button class="ghost" data-sid="${sid}" data-act="disconnect">断线</button>
+        <button class="ghost" data-sid="${sid}" data-act="reconnect">重连重算</button>
+      </div>
+    </div>`;
+  }).join('');
+  document.querySelectorAll('.seat-actions button').forEach(b=>b.onclick=()=>seatAction(b.dataset.sid,b.dataset.act));
+}
+async function seatAction(sid, action){
+  await api(`/api/seats/${sid}/${action}`,{method:'POST'});
+  toast(action==='disconnect' ? `${sid} 已断线，旧结果作废下榜` : `${sid} 重连，按新代次重算`);
+  poll();
+}
+$('go').onclick=search;
+$('q').addEventListener('keydown',e=>{if(e.key==='Enter')search();});
+$('withdrawBtn').onclick=async()=>{
+  const id=$('withdrawId').value.trim(); if(!id) return;
+  try{ await api('/api/withdraw',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({item_id:id})}); toast(`已登记撤展 ${id}，对应馆席重算`); poll(); }
+  catch(e){ toast('撤展失败：'+e.message); }
+};
+init();
+</script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "qps": 18,
+  "duration_s": 12,
+  "queries": 216,
+  "warmup_dropped": 18,
+  "worker_threads": 4,
+  "slow_seat_extra_delay_ms": 60.0,
+  "p50_ms": 70.73168747592717,
+  "p95_ms": 73.82457951898687,
+  "max_ms": 92.4448340665549,
+  "all_completed": true
+}
