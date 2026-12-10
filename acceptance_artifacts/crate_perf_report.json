@@ -1,0 +1,65 @@
+{
+  "scenario": "performance_recompute_manifest",
+  "config": {
+    "stations": 80,
+    "events": 150000,
+    "items": 1200,
+    "crates": 150,
+    "workers": 4,
+    "cpu_affinity_pinned": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "limit_ms": 2500.0,
+    "runs": 3,
+    "warmup_elapsed_ms": 87.711
+  },
+  "elapsed_ms_runs": [
+    83.073,
+    83.545,
+    83.423
+  ],
+  "elapsed_ms_best": 83.073,
+  "elapsed_ms_median": 83.423,
+  "elapsed_ms_max": 83.545,
+  "verify_ms_runs": [
+    42.142,
+    42.817,
+    42.678
+  ],
+  "manifest_summary": {
+    "manifest_id": "SIGN-TOUR-80ST-150000EV",
+    "content_sha256": "sha256:81d66b13decf11cf5d8c2e22570e9de1dbdade97fb38d265510b216ae47e17cd",
+    "seal_token": "sha256:983c6d1e5aaec24d9ccd479957244f4ab2666971e7cdc74be2efa2938b433cdc",
+    "boxed_items": 624,
+    "verified_boxed_items": 614,
+    "unboxed_items": 576,
+    "review_pool_size": 10,
+    "review_pool_sample": [
+      "TOUR-00051",
+      "TOUR-00101",
+      "TOUR-00301",
+      "TOUR-00451",
+      "TOUR-00601",
+      "TOUR-00651",
+      "TOUR-00851",
+      "TOUR-00951",
+      "TOUR-01051",
+      "TOUR-01151"
+    ],
+    "crates_with_items": 150
+  },
+  "checks": {
+    "events_150000": true,
+    "stations_80": true,
+    "workers_4": true,
+    "elapsed_max_under_2500ms": true,
+    "elapsed_median_under_2500ms": true,
+    "manifest_signable": true,
+    "item_dimension_recompute": true,
+    "all_crates_present": true
+  },
+  "passed": true
+}

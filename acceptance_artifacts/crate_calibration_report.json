@@ -1,0 +1,3196 @@
+{
+  "scenario": "calibration_stale_sealing_correction",
+  "seed": 20261209,
+  "threshold": 0.85,
+  "ledger_stats": {
+    "submitted": 210,
+    "accepted_receipts": 192,
+    "unique_photos": 192,
+    "duplicate_receipts": 16,
+    "duplicate_photos": 2,
+    "voided_receipts": 0
+  },
+  "live_m1_shard_vs_central_max_err": 0.0,
+  "timepoint_pre_seal": {
+    "timepoint": "pre_seal",
+    "note": "封箱前：模型 M1 编箱计划",
+    "captured_at": "2026-12-10T00:39:23+0000",
+    "model_version": 1,
+    "threshold": 0.85,
+    "review_pool": [
+      "EXH-0014",
+      "EXH-0061"
+    ],
+    "mispacks": [
+      {
+        "crate_id": "BOX-06",
+        "crate_idx": 5,
+        "slot_item_id": "EXH-0045",
+        "slot_item_idx": 44,
+        "recognized_id": "EXH-0046",
+        "recognized_idx": 45,
+        "confidence": 0.998861,
+        "agreement": 1.0,
+        "photo_ids": [
+          "PACK-0045-1-SWAP",
+          "PACK-0045-2-SWAP",
+          "PACK-0045-3-SWAP"
+        ],
+        "model_version": 1
+      }
+    ],
+    "crates": [
+      {
+        "crate_id": "BOX-01",
+        "planned_items": [
+          "EXH-0001",
+          "EXH-0002",
+          "EXH-0003",
+          "EXH-0004",
+          "EXH-0005",
+          "EXH-0006",
+          "EXH-0007",
+          "EXH-0008"
+        ],
+        "slots": [
+          {
+            "slot_item_id": "EXH-0001",
+            "recognized_id": "EXH-0001",
+            "confidence": 0.99824,
+            "status": "verified"
+          },
+          {
+            "slot_item_id": "EXH-0002",
+            "recognized_id": "EXH-0002",
+            "confidence": 0.997452,
+            "status": "verified"
+          },
+          {
+            "slot_item_id": "EXH-0003",
+            "recognized_id": "EXH-0003",
+            "confidence": 0.99694,
+            "status": "verified"
+          },
+          {
+            "slot_item_id": "EXH-0004",
+            "recognized_id": "EXH-0004",
+            "confidence": 0.997522,
+            "status": "verified"
+          },
+          {
+            "slot_item_id": "EXH-0005",
+            "recognized_id": "EXH-0005",
+            "confidence": 0.998742,
+            "status": "verified"
+          },
+          {
+            "slot_item_id": "EXH-0006",
+            "recognized_id": "EXH-0006",
+            "confidence": 0.997748,
+            "status": "verified"
+          },
+          {
+            "slot_item_id": "EXH-0007",
+            "recognized_id": "EXH-0007",
+            "confidence": 0.998224,
+            "status": "verified"
+          },
+          {
+            "slot_item_id": "EXH-0008",
+            "recognized_id": "EXH-0008",
+            "confidence": 0.998104,
+            "status": "verified"
+          }
+        ],
+        "sealed": false,
+        "manifest_id": null,
+        "manifest_sha256": null,
+        "sealed_items": []
+      },
+      {
+        "crate_id": "BOX-02",
+        "planned_items": [
+          "EXH-0009",
+          "EXH-0010",
+          "EXH-0011",
+          "EXH-0012",
+          "EXH-0013",
+          "EXH-0014",
+          "EXH-0015",
+          "EXH-0016"
+        ],
+        "slots": [
+          {
+            "slot_item_id": "EXH-0009",
+            "recognized_id": "EXH-0009",
+            "confidence": 0.998617,
+            "status": "verified"
+          },
+          {
+            "slot_item_id": "EXH-0010",
+            "recognized_id": "EXH-0010",
+            "confidence": 0.997236,
+            "status": "verified"
+          },
+          {
+            "slot_item_id": "EXH-0011",
+            "recognized_id": "EXH-0011",
+            "confidence": 0.997798,
+            "status": "verified"
+          },
+          {
+            "slot_item_id": "EXH-0012",
+            "recognized_id": "EXH-0012",
+            "confidence": 0.998088,
+            "status": "verified"
+          },
+          {
+            "slot_item_id": "EXH-0013",
+            "recognized_id": "EXH-0013",
+            "confidence": 0.998087,
+            "status": "verified"
+          },
+          {
+            "slot_item_id": "EXH-0014",
+            "recognized_id": "EXH-0014",
+            "confidence": 0.32715,
+            "status": "review_low_conf"
+          },
+          {
+            "slot_item_id": "EXH-0015",
+            "recognized_id": "EXH-0015",
+            "confidence": 0.998043,
+            "status": "verified"
+          },
+          {
+            "slot_item_id": "EXH-0016",
+            "recognized_id": "EXH-0016",
+            "confidence": 0.998175,
+            "status": "verified"
+          }
+        ],
+        "sealed": false,
+        "manifest_id": null,
+        "manifest_sha256": null,
+        "sealed_items": []
+      },
+      {
+        "crate_id": "BOX-03",
+        "planned_items": [
+          "EXH-0017",
+          "EXH-0018",
+          "EXH-0019",
+          "EXH-0020",
+          "EXH-0021",
+          "EXH-0022",
+          "EXH-0023",
+          "EXH-0024"
+        ],
+        "slots": [
+          {
+            "slot_item_id": "EXH-0017",
+            "recognized_id": "EXH-0017",
+            "confidence": 0.998387,
+            "status": "verified"
+          },
+          {
+            "slot_item_id": "EXH-0018",
+            "recognized_id": "EXH-0018",
+            "confidence": 0.997635,
+            "status": "verified"
+          },
+          {
+            "slot_item_id": "EXH-0019",
+            "recognized_id": "EXH-0019",
+            "confidence": 0.997931,
+            "status": "verified"
+          },
+          {
+            "slot_item_id": "EXH-0020",
+            "recognized_id": "EXH-0020",
+            "confidence": 0.99868,
+            "status": "verified"
+          },
+          {
+            "slot_item_id": "EXH-0021",
+            "recognized_id": "EXH-0021",
+            "confidence": 0.998325,
+            "status": "verified"
+          },
+          {
+            "slot_item_id": "EXH-0022",
+            "recognized_id": "EXH-0022",
+            "confidence": 0.99764,
+            "status": "verified"
+          },
+          {
+            "slot_item_id": "EXH-0023",
+            "recognized_id": "EXH-0023",
+            "confidence": 0.997065,
+            "status": "verified"
+          },
+          {
+            "slot_item_id": "EXH-0024",
+            "recognized_id": "EXH-0024",
+            "confidence": 0.997925,
+            "status": "verified"
+          }
+        ],
+        "sealed": false,
+        "manifest_id": null,
+        "manifest_sha256": null,
+        "sealed_items": []
+      },
+      {
+        "crate_id": "BOX-04",
+        "planned_items": [
+          "EXH-0025",
+          "EXH-0026",
+          "EXH-0027",
+          "EXH-0028",
+          "EXH-0029",
+          "EXH-0030",
+          "EXH-0031",
+          "EXH-0032"
+        ],
+        "slots": [
+          {
+            "slot_item_id": "EXH-0025",
+            "recognized_id": "EXH-0025",
+            "confidence": 0.997452,
+            "status": "verified"
+          },
+          {
+            "slot_item_id": "EXH-0026",
+            "recognized_id": "EXH-0026",
+            "confidence": 0.998231,
+            "status": "verified"
+          },
+          {
+            "slot_item_id": "EXH-0027",
+            "recognized_id": "EXH-0027",
+            "confidence": 0.99823,
+            "status": "verified"
+          },
+          {
+            "slot_item_id": "EXH-0028",
+            "recognized_id": "EXH-0028",
+            "confidence": 0.997601,
+            "status": "verified"
+          },
+          {
+            "slot_item_id": "EXH-0029",
+            "recognized_id": "EXH-0029",
+            "confidence": 0.99783,
+            "status": "verified"
+          },
+          {
+            "slot_item_id": "EXH-0030",
+            "recognized_id": "EXH-0030",
+            "confidence": 0.997336,
+            "status": "verified"
+          },
+          {
+            "slot_item_id": "EXH-0031",
+            "recognized_id": "EXH-0031",
+            "confidence": 0.995697,
+            "status": "verified"
+          },
+          {
+            "slot_item_id": "EXH-0032",
+            "recognized_id": "EXH-0032",
+            "confidence": 0.998202,
+            "status": "verified"
+          }
+        ],
+        "sealed": false,
+        "manifest_id": null,
+        "manifest_sha256": null,
+        "sealed_items": []
+      },
+      {
+        "crate_id": "BOX-05",
+        "planned_items": [
+          "EXH-0033",
+          "EXH-0034",
+          "EXH-0035",
+          "EXH-0036",
+          "EXH-0037",
+          "EXH-0038",
+          "EXH-0039",
+          "EXH-0040"
+        ],
+        "slots": [
+          {
+            "slot_item_id": "EXH-0033",
+            "recognized_id": "EXH-0033",
+            "confidence": 0.998083,
+            "status": "verified"
+          },
+          {
+            "slot_item_id": "EXH-0034",
+            "recognized_id": "EXH-0034",
+            "confidence": 0.997115,
+            "status": "verified"
+          },
+          {
+            "slot_item_id": "EXH-0035",
+            "recognized_id": "EXH-0035",
+            "confidence": 0.997584,
+            "status": "verified"
+          },
+          {
+            "slot_item_id": "EXH-0036",
+            "recognized_id": "EXH-0036",
+            "confidence": 0.998432,
+            "status": "verified"
+          },
+          {
+            "slot_item_id": "EXH-0037",
+            "recognized_id": "EXH-0037",
+            "confidence": 0.998118,
+            "status": "verified"
+          },
+          {
+            "slot_item_id": "EXH-0038",
+            "recognized_id": "EXH-0038",
+            "confidence": 0.99856,
+            "status": "verified"
+          },
+          {
+            "slot_item_id": "EXH-0039",
+            "recognized_id": "EXH-0039",
+            "confidence": 0.998164,
+            "status": "verified"
+          },
+          {
+            "slot_item_id": "EXH-0040",
+            "recognized_id": "EXH-0040",
+            "confidence": 0.998355,
+            "status": "verified"
+          }
+        ],
+        "sealed": false,
+        "manifest_id": null,
+        "manifest_sha256": null,
+        "sealed_items": []
+      },
+      {
+        "crate_id": "BOX-06",
+        "planned_items": [
+          "EXH-0041",
+          "EXH-0042",
+          "EXH-0043",
+          "EXH-0044",
+          "EXH-0045",
+          "EXH-0046",
+          "EXH-0047",
+          "EXH-0048"
+        ],
+        "slots": [
+          {
+            "slot_item_id": "EXH-0041",
+            "recognized_id": "EXH-0041",
+            "confidence": 0.997001,
+            "status": "verified"
+          },
+          {
+            "slot_item_id": "EXH-0042",
+            "recognized_id": "EXH-0042",
+            "confidence": 0.998489,
+            "status": "verified"
+          },
+          {
+            "slot_item_id": "EXH-0043",
+            "recognized_id": "EXH-0043",
+            "confidence": 0.998056,
+            "status": "verified"
+          },
+          {
+            "slot_item_id": "EXH-0044",
+            "recognized_id": "EXH-0044",
+            "confidence": 0.997215,
+            "status": "verified"
+          },
+          {
+            "slot_item_id": "EXH-0045",
+            "recognized_id": "EXH-0046",
+            "confidence": 0.998861,
+            "status": "mispack"
+          },
+          {
+            "slot_item_id": "EXH-0046",
+            "recognized_id": "EXH-0046",
+            "confidence": 0.998861,
+            "status": "verified"
+          },
+          {
+            "slot_item_id": "EXH-0047",
+            "recognized_id": "EXH-0047",
+            "confidence": 0.998051,
+            "status": "verified"
+          },
+          {
+            "slot_item_id": "EXH-0048",
+            "recognized_id": "EXH-0048",
+            "confidence": 0.998391,
+            "status": "verified"
+          }
+        ],
+        "sealed": false,
+        "manifest_id": null,
+        "manifest_sha256": null,
+        "sealed_items": []
+      },
+      {
+        "crate_id": "BOX-07",
+        "planned_items": [
+          "EXH-0049",
+          "EXH-0050",
+          "EXH-0051",
+          "EXH-0052",
+          "EXH-0053",
+          "EXH-0054",
+          "EXH-0055",
+          "EXH-0056"
+        ],
+        "slots": [
+          {
+            "slot_item_id": "EXH-0049",
+            "recognized_id": "EXH-0049",
+            "confidence": 0.998525,
+            "status": "verified"
+          },
+          {
+            "slot_item_id": "EXH-0050",
+            "recognized_id": "EXH-0050",
+            "confidence": 0.998266,
+            "status": "verified"
+          },
+          {
+            "slot_item_id": "EXH-0051",
+            "recognized_id": "EXH-0051",
+            "confidence": 0.998479,
+            "status": "verified"
+          },
+          {
+            "slot_item_id": "EXH-0052",
+            "recognized_id": "EXH-0052",
+            "confidence": 0.998085,
+            "status": "verified"
+          },
+          {
+            "slot_item_id": "EXH-0053",
+            "recognized_id": "EXH-0053",
+            "confidence": 0.998021,
+            "status": "verified"
+          },
+          {
+            "slot_item_id": "EXH-0054",
+            "recognized_id": "EXH-0054",
+            "confidence": 0.99763,
+            "status": "verified"
+          },
+          {
+            "slot_item_id": "EXH-0055",
+            "recognized_id": "EXH-0055",
+            "confidence": 0.997986,
+            "status": "verified"
+          },
+          {
+            "slot_item_id": "EXH-0056",
+            "recognized_id": "EXH-0056",
+            "confidence": 0.998562,
+            "status": "verified"
+          }
+        ],
+        "sealed": false,
+        "manifest_id": null,
+        "manifest_sha256": null,
+        "sealed_items": []
+      },
+      {
+        "crate_id": "BOX-08",
+        "planned_items": [
+          "EXH-0057",
+          "EXH-0058",
+          "EXH-0059",
+          "EXH-0060",
+          "EXH-0061",
+          "EXH-0062",
+          "EXH-0063",
+          "EXH-0064"
+        ],
+        "slots": [
+          {
+            "slot_item_id": "EXH-0057",
+            "recognized_id": "EXH-0057",
+            "confidence": 0.998116,
+            "status": "verified"
+          },
+          {
+            "slot_item_id": "EXH-0058",
+            "recognized_id": "EXH-0058",
+            "confidence": 0.998003,
+            "status": "verified"
+          },
+          {
+            "slot_item_id": "EXH-0059",
+            "recognized_id": "EXH-0059",
+            "confidence": 0.998146,
+            "status": "verified"
+          },
+          {
+            "slot_item_id": "EXH-0060",
+            "recognized_id": "EXH-0060",
+            "confidence": 0.997535,
+            "status": "verified"
+          },
+          {
+            "slot_item_id": "EXH-0061",
+            "recognized_id": "EXH-0061",
+            "confidence": 0.35692,
+            "status": "review_low_conf"
+          },
+          {
+            "slot_item_id": "EXH-0062",
+            "recognized_id": "EXH-0062",
+            "confidence": 0.997974,
+            "status": "verified"
+          },
+          {
+            "slot_item_id": "EXH-0063",
+            "recognized_id": "EXH-0063",
+            "confidence": 0.997872,
+            "status": "verified"
+          },
+          {
+            "slot_item_id": "EXH-0064",
+            "recognized_id": "EXH-0064",
+            "confidence": 0.998211,
+            "status": "verified"
+          }
+        ],
+        "sealed": false,
+        "manifest_id": null,
+        "manifest_sha256": null,
+        "sealed_items": []
+      },
+      {
+        "crate_id": "BOX-09",
+        "planned_items": [
+          "EXH-0065",
+          "EXH-0066",
+          "EXH-0067",
+          "EXH-0068",
+          "EXH-0069",
+          "EXH-0070",
+          "EXH-0071",
+          "EXH-0072"
+        ],
+        "slots": [
+          {
+            "slot_item_id": "EXH-0065",
+            "recognized_id": "EXH-0065",
+            "confidence": 0.998075,
+            "status": "verified"
+          },
+          {
+            "slot_item_id": "EXH-0066",
+            "recognized_id": "EXH-0066",
+            "confidence": 0.997274,
+            "status": "verified"
+          },
+          {
+            "slot_item_id": "EXH-0067",
+            "recognized_id": "EXH-0067",
+            "confidence": 0.99792,
+            "status": "verified"
+          },
+          {
+            "slot_item_id": "EXH-0068",
+            "recognized_id": "EXH-0068",
+            "confidence": 0.998888,
+            "status": "verified"
+          },
+          {
+            "slot_item_id": "EXH-0069",
+            "recognized_id": "EXH-0069",
+            "confidence": 0.997105,
+            "status": "verified"
+          },
+          {
+            "slot_item_id": "EXH-0070",
+            "recognized_id": "EXH-0070",
+            "confidence": 0.997947,
+            "status": "verified"
+          },
+          {
+            "slot_item_id": "EXH-0071",
+            "recognized_id": "EXH-0071",
+            "confidence": 0.997695,
+            "status": "verified"
+          },
+          {
+            "slot_item_id": "EXH-0072",
+            "recognized_id": "EXH-0072",
+            "confidence": 0.998641,
+            "status": "verified"
+          }
+        ],
+        "sealed": false,
+        "manifest_id": null,
+        "manifest_sha256": null,
+        "sealed_items": []
+      },
+      {
+        "crate_id": "BOX-10",
+        "planned_items": [
+          "EXH-0073",
+          "EXH-0074",
+          "EXH-0075",
+          "EXH-0076",
+          "EXH-0077",
+          "EXH-0078",
+          "EXH-0079",
+          "EXH-0080"
+        ],
+        "slots": [
+          {
+            "slot_item_id": "EXH-0073",
+            "recognized_id": "EXH-0073",
+            "confidence": 0.99659,
+            "status": "verified"
+          },
+          {
+            "slot_item_id": "EXH-0074",
+            "recognized_id": "EXH-0074",
+            "confidence": 0.998255,
+            "status": "verified"
+          },
+          {
+            "slot_item_id": "EXH-0075",
+            "recognized_id": "EXH-0075",
+            "confidence": 0.997923,
+            "status": "verified"
+          },
+          {
+            "slot_item_id": "EXH-0076",
+            "recognized_id": "EXH-0076",
+            "confidence": 0.997672,
+            "status": "verified"
+          },
+          {
+            "slot_item_id": "EXH-0077",
+            "recognized_id": "EXH-0077",
+            "confidence": 0.998077,
+            "status": "verified"
+          },
+          {
+            "slot_item_id": "EXH-0078",
+            "recognized_id": "EXH-0078",
+            "confidence": 0.997896,
+            "status": "verified"
+          },
+          {
+            "slot_item_id": "EXH-0079",
+            "recognized_id": "EXH-0079",
+            "confidence": 0.998264,
+            "status": "verified"
+          },
+          {
+            "slot_item_id": "EXH-0080",
+            "recognized_id": "EXH-0080",
+            "confidence": 0.998491,
+            "status": "verified"
+          }
+        ],
+        "sealed": false,
+        "manifest_id": null,
+        "manifest_sha256": null,
+        "sealed_items": []
+      },
+      {
+        "crate_id": "BOX-11",
+        "planned_items": [
+          "EXH-0081",
+          "EXH-0082",
+          "EXH-0083",
+          "EXH-0084",
+          "EXH-0085",
+          "EXH-0086",
+          "EXH-0087",
+          "EXH-0088"
+        ],
+        "slots": [
+          {
+            "slot_item_id": "EXH-0081",
+            "recognized_id": "EXH-0081",
+            "confidence": 0.998708,
+            "status": "verified"
+          },
+          {
+            "slot_item_id": "EXH-0082",
+            "recognized_id": "EXH-0082",
+            "confidence": 0.99826,
+            "status": "verified"
+          },
+          {
+            "slot_item_id": "EXH-0083",
+            "recognized_id": "EXH-0083",
+            "confidence": 0.998632,
+            "status": "verified"
+          },
+          {
+            "slot_item_id": "EXH-0084",
+            "recognized_id": "EXH-0084",
+            "confidence": 0.998357,
+            "status": "verified"
+          },
+          {
+            "slot_item_id": "EXH-0085",
+            "recognized_id": "EXH-0085",
+            "confidence": 0.996335,
+            "status": "verified"
+          },
+          {
+            "slot_item_id": "EXH-0086",
+            "recognized_id": "EXH-0086",
+            "confidence": 0.995605,
+            "status": "verified"
+          },
+          {
+            "slot_item_id": "EXH-0087",
+            "recognized_id": "EXH-0087",
+            "confidence": 0.998426,
+            "status": "verified"
+          },
+          {
+            "slot_item_id": "EXH-0088",
+            "recognized_id": "EXH-0088",
+            "confidence": 0.998607,
+            "status": "verified"
+          }
+        ],
+        "sealed": false,
+        "manifest_id": null,
+        "manifest_sha256": null,
+        "sealed_items": []
+      },
+      {
+        "crate_id": "BOX-12",
+        "planned_items": [
+          "EXH-0089",
+          "EXH-0090",
+          "EXH-0091",
+          "EXH-0092",
+          "EXH-0093",
+          "EXH-0094",
+          "EXH-0095",
+          "EXH-0096"
+        ],
+        "slots": [
+          {
+            "slot_item_id": "EXH-0089",
+            "recognized_id": "EXH-0089",
+            "confidence": 0.997759,
+            "status": "verified"
+          },
+          {
+            "slot_item_id": "EXH-0090",
+            "recognized_id": "EXH-0090",
+            "confidence": 0.99803,
+            "status": "verified"
+          },
+          {
+            "slot_item_id": "EXH-0091",
+            "recognized_id": "EXH-0091",
+            "confidence": 0.998233,
+            "status": "verified"
+          },
+          {
+            "slot_item_id": "EXH-0092",
+            "recognized_id": "EXH-0092",
+            "confidence": 0.998543,
+            "status": "verified"
+          },
+          {
+            "slot_item_id": "EXH-0093",
+            "recognized_id": "EXH-0093",
+            "confidence": 0.997487,
+            "status": "verified"
+          },
+          {
+            "slot_item_id": "EXH-0094",
+            "recognized_id": "EXH-0094",
+            "confidence": 0.998459,
+            "status": "verified"
+          },
+          {
+            "slot_item_id": "EXH-0095",
+            "recognized_id": "EXH-0095",
+            "confidence": 0.997936,
+            "status": "verified"
+          },
+          {
+            "slot_item_id": "EXH-0096",
+            "recognized_id": "EXH-0096",
+            "confidence": 0.998329,
+            "status": "verified"
+          }
+        ],
+        "sealed": false,
+        "manifest_id": null,
+        "manifest_sha256": null,
+        "sealed_items": []
+      }
+    ],
+    "sealed_manifest_ids": [],
+    "correction_ids": [],
+    "counts": {
+      "crates_total": 12,
+      "crates_sealed": 0,
+      "review_items": 2,
+      "mispack_slots": 1,
+      "sealed_items": 0,
+      "corrections": 0
+    }
+  },
+  "timepoint_post_seal": {
+    "timepoint": "post_seal",
+    "note": "封箱后：9 箱已落签，3 箱留待复核/误装处置",
+    "captured_at": "2026-12-10T00:39:23+0000",
+    "model_version": 1,
+    "threshold": 0.85,
+    "review_pool": [
+      "EXH-0014",
+      "EXH-0061"
+    ],
+    "mispacks": [
+      {
+        "crate_id": "BOX-06",
+        "crate_idx": 5,
+        "slot_item_id": "EXH-0045",
+        "slot_item_idx": 44,
+        "recognized_id": "EXH-0046",
+        "recognized_idx": 45,
+        "confidence": 0.998861,
+        "agreement": 1.0,
+        "photo_ids": [
+          "PACK-0045-1-SWAP",
+          "PACK-0045-2-SWAP",
+          "PACK-0045-3-SWAP"
+        ],
+        "model_version": 1
+      }
+    ],
+    "crates": [
+      {
+        "crate_id": "BOX-01",
+        "planned_items": [
+          "EXH-0001",
+          "EXH-0002",
+          "EXH-0003",
+          "EXH-0004",
+          "EXH-0005",
+          "EXH-0006",
+          "EXH-0007",
+          "EXH-0008"
+        ],
+        "slots": [
+          {
+            "slot_item_id": "EXH-0001",
+            "recognized_id": "EXH-0001",
+            "confidence": 0.99824,
+            "status": "verified"
+          },
+          {
+            "slot_item_id": "EXH-0002",
+            "recognized_id": "EXH-0002",
+            "confidence": 0.997452,
+            "status": "verified"
+          },
+          {
+            "slot_item_id": "EXH-0003",
+            "recognized_id": "EXH-0003",
+            "confidence": 0.99694,
+            "status": "verified"
+          },
+          {
+            "slot_item_id": "EXH-0004",
+            "recognized_id": "EXH-0004",
+            "confidence": 0.997522,
+            "status": "verified"
+          },
+          {
+            "slot_item_id": "EXH-0005",
+            "recognized_id": "EXH-0005",
+            "confidence": 0.998742,
+            "status": "verified"
+          },
+          {
+            "slot_item_id": "EXH-0006",
+            "recognized_id": "EXH-0006",
+            "confidence": 0.997748,
+            "status": "verified"
+          },
+          {
+            "slot_item_id": "EXH-0007",
+            "recognized_id": "EXH-0007",
+            "confidence": 0.998224,
+            "status": "verified"
+          },
+          {
+            "slot_item_id": "EXH-0008",
+            "recognized_id": "EXH-0008",
+            "confidence": 0.998104,
+            "status": "verified"
+          }
+        ],
+        "sealed": true,
+        "manifest_id": "MAN-BOX-01-V1-001",
+        "manifest_sha256": "sha256:fb228ca766acc39098c169d9e5df8dd9b301a4201b0451804923e890e5ce80cb",
+        "sealed_items": [
+          "EXH-0001",
+          "EXH-0002",
+          "EXH-0003",
+          "EXH-0004",
+          "EXH-0005",
+          "EXH-0006",
+          "EXH-0007",
+          "EXH-0008"
+        ]
+      },
+      {
+        "crate_id": "BOX-02",
+        "planned_items": [
+          "EXH-0009",
+          "EXH-0010",
+          "EXH-0011",
+          "EXH-0012",
+          "EXH-0013",
+          "EXH-0014",
+          "EXH-0015",
+          "EXH-0016"
+        ],
+        "slots": [
+          {
+            "slot_item_id": "EXH-0009",
+            "recognized_id": "EXH-0009",
+            "confidence": 0.998617,
+            "status": "verified"
+          },
+          {
+            "slot_item_id": "EXH-0010",
+            "recognized_id": "EXH-0010",
+            "confidence": 0.997236,
+            "status": "verified"
+          },
+          {
+            "slot_item_id": "EXH-0011",
+            "recognized_id": "EXH-0011",
+            "confidence": 0.997798,
+            "status": "verified"
+          },
+          {
+            "slot_item_id": "EXH-0012",
+            "recognized_id": "EXH-0012",
+            "confidence": 0.998088,
+            "status": "verified"
+          },
+          {
+            "slot_item_id": "EXH-0013",
+            "recognized_id": "EXH-0013",
+            "confidence": 0.998087,
+            "status": "verified"
+          },
+          {
+            "slot_item_id": "EXH-0014",
+            "recognized_id": "EXH-0014",
+            "confidence": 0.32715,
+            "status": "review_low_conf"
+          },
+          {
+            "slot_item_id": "EXH-0015",
+            "recognized_id": "EXH-0015",
+            "confidence": 0.998043,
+            "status": "verified"
+          },
+          {
+            "slot_item_id": "EXH-0016",
+            "recognized_id": "EXH-0016",
+            "confidence": 0.998175,
+            "status": "verified"
+          }
+        ],
+        "sealed": false,
+        "manifest_id": null,
+        "manifest_sha256": null,
+        "sealed_items": []
+      },
+      {
+        "crate_id": "BOX-03",
+        "planned_items": [
+          "EXH-0017",
+          "EXH-0018",
+          "EXH-0019",
+          "EXH-0020",
+          "EXH-0021",
+          "EXH-0022",
+          "EXH-0023",
+          "EXH-0024"
+        ],
+        "slots": [
+          {
+            "slot_item_id": "EXH-0017",
+            "recognized_id": "EXH-0017",
+            "confidence": 0.998387,
+            "status": "verified"
+          },
+          {
+            "slot_item_id": "EXH-0018",
+            "recognized_id": "EXH-0018",
+            "confidence": 0.997635,
+            "status": "verified"
+          },
+          {
+            "slot_item_id": "EXH-0019",
+            "recognized_id": "EXH-0019",
+            "confidence": 0.997931,
+            "status": "verified"
+          },
+          {
+            "slot_item_id": "EXH-0020",
+            "recognized_id": "EXH-0020",
+            "confidence": 0.99868,
+            "status": "verified"
+          },
+          {
+            "slot_item_id": "EXH-0021",
+            "recognized_id": "EXH-0021",
+            "confidence": 0.998325,
+            "status": "verified"
+          },
+          {
+            "slot_item_id": "EXH-0022",
+            "recognized_id": "EXH-0022",
+            "confidence": 0.99764,
+            "status": "verified"
+          },
+          {
+            "slot_item_id": "EXH-0023",
+            "recognized_id": "EXH-0023",
+            "confidence": 0.997065,
+            "status": "verified"
+          },
+          {
+            "slot_item_id": "EXH-0024",
+            "recognized_id": "EXH-0024",
+            "confidence": 0.997925,
+            "status": "verified"
+          }
+        ],
+        "sealed": true,
+        "manifest_id": "MAN-BOX-03-V1-002",
+        "manifest_sha256": "sha256:3f507e1b5821be1e5e52405399a64d46b20a79fbc9076271b9cb5ca4805cb392",
+        "sealed_items": [
+          "EXH-0017",
+          "EXH-0018",
+          "EXH-0019",
+          "EXH-0020",
+          "EXH-0021",
+          "EXH-0022",
+          "EXH-0023",
+          "EXH-0024"
+        ]
+      },
+      {
+        "crate_id": "BOX-04",
+        "planned_items": [
+          "EXH-0025",
+          "EXH-0026",
+          "EXH-0027",
+          "EXH-0028",
+          "EXH-0029",
+          "EXH-0030",
+          "EXH-0031",
+          "EXH-0032"
+        ],
+        "slots": [
+          {
+            "slot_item_id": "EXH-0025",
+            "recognized_id": "EXH-0025",
+            "confidence": 0.997452,
+            "status": "verified"
+          },
+          {
+            "slot_item_id": "EXH-0026",
+            "recognized_id": "EXH-0026",
+            "confidence": 0.998231,
+            "status": "verified"
+          },
+          {
+            "slot_item_id": "EXH-0027",
+            "recognized_id": "EXH-0027",
+            "confidence": 0.99823,
+            "status": "verified"
+          },
+          {
+            "slot_item_id": "EXH-0028",
+            "recognized_id": "EXH-0028",
+            "confidence": 0.997601,
+            "status": "verified"
+          },
+          {
+            "slot_item_id": "EXH-0029",
+            "recognized_id": "EXH-0029",
+            "confidence": 0.99783,
+            "status": "verified"
+          },
+          {
+            "slot_item_id": "EXH-0030",
+            "recognized_id": "EXH-0030",
+            "confidence": 0.997336,
+            "status": "verified"
+          },
+          {
+            "slot_item_id": "EXH-0031",
+            "recognized_id": "EXH-0031",
+            "confidence": 0.995697,
+            "status": "verified"
+          },
+          {
+            "slot_item_id": "EXH-0032",
+            "recognized_id": "EXH-0032",
+            "confidence": 0.998202,
+            "status": "verified"
+          }
+        ],
+        "sealed": true,
+        "manifest_id": "MAN-BOX-04-V1-003",
+        "manifest_sha256": "sha256:6a69e7253a61ddfc76694daa55502e0afba690445866d6c5ba0e3c29c26073c5",
+        "sealed_items": [
+          "EXH-0025",
+          "EXH-0026",
+          "EXH-0027",
+          "EXH-0028",
+          "EXH-0029",
+          "EXH-0030",
+          "EXH-0031",
+          "EXH-0032"
+        ]
+      },
+      {
+        "crate_id": "BOX-05",
+        "planned_items": [
+          "EXH-0033",
+          "EXH-0034",
+          "EXH-0035",
+          "EXH-0036",
+          "EXH-0037",
+          "EXH-0038",
+          "EXH-0039",
+          "EXH-0040"
+        ],
+        "slots": [
+          {
+            "slot_item_id": "EXH-0033",
+            "recognized_id": "EXH-0033",
+            "confidence": 0.998083,
+            "status": "verified"
+          },
+          {
+            "slot_item_id": "EXH-0034",
+            "recognized_id": "EXH-0034",
+            "confidence": 0.997115,
+            "status": "verified"
+          },
+          {
+            "slot_item_id": "EXH-0035",
+            "recognized_id": "EXH-0035",
+            "confidence": 0.997584,
+            "status": "verified"
+          },
+          {
+            "slot_item_id": "EXH-0036",
+            "recognized_id": "EXH-0036",
+            "confidence": 0.998432,
+            "status": "verified"
+          },
+          {
+            "slot_item_id": "EXH-0037",
+            "recognized_id": "EXH-0037",
+            "confidence": 0.998118,
+            "status": "verified"
+          },
+          {
+            "slot_item_id": "EXH-0038",
+            "recognized_id": "EXH-0038",
+            "confidence": 0.99856,
+            "status": "verified"
+          },
+          {
+            "slot_item_id": "EXH-0039",
+            "recognized_id": "EXH-0039",
+            "confidence": 0.998164,
+            "status": "verified"
+          },
+          {
+            "slot_item_id": "EXH-0040",
+            "recognized_id": "EXH-0040",
+            "confidence": 0.998355,
+            "status": "verified"
+          }
+        ],
+        "sealed": true,
+        "manifest_id": "MAN-BOX-05-V1-004",
+        "manifest_sha256": "sha256:7a60f4e172323fec1c23b4ca3171935c608bda8a047fdf950c869b76ee1a4887",
+        "sealed_items": [
+          "EXH-0033",
+          "EXH-0034",
+          "EXH-0035",
+          "EXH-0036",
+          "EXH-0037",
+          "EXH-0038",
+          "EXH-0039",
+          "EXH-0040"
+        ]
+      },
+      {
+        "crate_id": "BOX-06",
+        "planned_items": [
+          "EXH-0041",
+          "EXH-0042",
+          "EXH-0043",
+          "EXH-0044",
+          "EXH-0045",
+          "EXH-0046",
+          "EXH-0047",
+          "EXH-0048"
+        ],
+        "slots": [
+          {
+            "slot_item_id": "EXH-0041",
+            "recognized_id": "EXH-0041",
+            "confidence": 0.997001,
+            "status": "verified"
+          },
+          {
+            "slot_item_id": "EXH-0042",
+            "recognized_id": "EXH-0042",
+            "confidence": 0.998489,
+            "status": "verified"
+          },
+          {
+            "slot_item_id": "EXH-0043",
+            "recognized_id": "EXH-0043",
+            "confidence": 0.998056,
+            "status": "verified"
+          },
+          {
+            "slot_item_id": "EXH-0044",
+            "recognized_id": "EXH-0044",
+            "confidence": 0.997215,
+            "status": "verified"
+          },
+          {
+            "slot_item_id": "EXH-0045",
+            "recognized_id": "EXH-0046",
+            "confidence": 0.998861,
+            "status": "mispack"
+          },
+          {
+            "slot_item_id": "EXH-0046",
+            "recognized_id": "EXH-0046",
+            "confidence": 0.998861,
+            "status": "verified"
+          },
+          {
+            "slot_item_id": "EXH-0047",
+            "recognized_id": "EXH-0047",
+            "confidence": 0.998051,
+            "status": "verified"
+          },
+          {
+            "slot_item_id": "EXH-0048",
+            "recognized_id": "EXH-0048",
+            "confidence": 0.998391,
+            "status": "verified"
+          }
+        ],
+        "sealed": false,
+        "manifest_id": null,
+        "manifest_sha256": null,
+        "sealed_items": []
+      },
+      {
+        "crate_id": "BOX-07",
+        "planned_items": [
+          "EXH-0049",
+          "EXH-0050",
+          "EXH-0051",
+          "EXH-0052",
+          "EXH-0053",
+          "EXH-0054",
+          "EXH-0055",
+          "EXH-0056"
+        ],
+        "slots": [
+          {
+            "slot_item_id": "EXH-0049",
+            "recognized_id": "EXH-0049",
+            "confidence": 0.998525,
+            "status": "verified"
+          },
+          {
+            "slot_item_id": "EXH-0050",
+            "recognized_id": "EXH-0050",
+            "confidence": 0.998266,
+            "status": "verified"
+          },
+          {
+            "slot_item_id": "EXH-0051",
+            "recognized_id": "EXH-0051",
+            "confidence": 0.998479,
+            "status": "verified"
+          },
+          {
+            "slot_item_id": "EXH-0052",
+            "recognized_id": "EXH-0052",
+            "confidence": 0.998085,
+            "status": "verified"
+          },
+          {
+            "slot_item_id": "EXH-0053",
+            "recognized_id": "EXH-0053",
+            "confidence": 0.998021,
+            "status": "verified"
+          },
+          {
+            "slot_item_id": "EXH-0054",
+            "recognized_id": "EXH-0054",
+            "confidence": 0.99763,
+            "status": "verified"
+          },
+          {
+            "slot_item_id": "EXH-0055",
+            "recognized_id": "EXH-0055",
+            "confidence": 0.997986,
+            "status": "verified"
+          },
+          {
+            "slot_item_id": "EXH-0056",
+            "recognized_id": "EXH-0056",
+            "confidence": 0.998562,
+            "status": "verified"
+          }
+        ],
+        "sealed": true,
+        "manifest_id": "MAN-BOX-07-V1-005",
+        "manifest_sha256": "sha256:67c806969531a11163028f8bac1dc3deba06fa16e78dd4a969cbb62849b3bc69",
+        "sealed_items": [
+          "EXH-0049",
+          "EXH-0050",
+          "EXH-0051",
+          "EXH-0052",
+          "EXH-0053",
+          "EXH-0054",
+          "EXH-0055",
+          "EXH-0056"
+        ]
+      },
+      {
+        "crate_id": "BOX-08",
+        "planned_items": [
+          "EXH-0057",
+          "EXH-0058",
+          "EXH-0059",
+          "EXH-0060",
+          "EXH-0061",
+          "EXH-0062",
+          "EXH-0063",
+          "EXH-0064"
+        ],
+        "slots": [
+          {
+            "slot_item_id": "EXH-0057",
+            "recognized_id": "EXH-0057",
+            "confidence": 0.998116,
+            "status": "verified"
+          },
+          {
+            "slot_item_id": "EXH-0058",
+            "recognized_id": "EXH-0058",
+            "confidence": 0.998003,
+            "status": "verified"
+          },
+          {
+            "slot_item_id": "EXH-0059",
+            "recognized_id": "EXH-0059",
+            "confidence": 0.998146,
+            "status": "verified"
+          },
+          {
+            "slot_item_id": "EXH-0060",
+            "recognized_id": "EXH-0060",
+            "confidence": 0.997535,
+            "status": "verified"
+          },
+          {
+            "slot_item_id": "EXH-0061",
+            "recognized_id": "EXH-0061",
+            "confidence": 0.35692,
+            "status": "review_low_conf"
+          },
+          {
+            "slot_item_id": "EXH-0062",
+            "recognized_id": "EXH-0062",
+            "confidence": 0.997974,
+            "status": "verified"
+          },
+          {
+            "slot_item_id": "EXH-0063",
+            "recognized_id": "EXH-0063",
+            "confidence": 0.997872,
+            "status": "verified"
+          },
+          {
+            "slot_item_id": "EXH-0064",
+            "recognized_id": "EXH-0064",
+            "confidence": 0.998211,
+            "status": "verified"
+          }
+        ],
+        "sealed": false,
+        "manifest_id": null,
+        "manifest_sha256": null,
+        "sealed_items": []
+      },
+      {
+        "crate_id": "BOX-09",
+        "planned_items": [
+          "EXH-0065",
+          "EXH-0066",
+          "EXH-0067",
+          "EXH-0068",
+          "EXH-0069",
+          "EXH-0070",
+          "EXH-0071",
+          "EXH-0072"
+        ],
+        "slots": [
+          {
+            "slot_item_id": "EXH-0065",
+            "recognized_id": "EXH-0065",
+            "confidence": 0.998075,
+            "status": "verified"
+          },
+          {
+            "slot_item_id": "EXH-0066",
+            "recognized_id": "EXH-0066",
+            "confidence": 0.997274,
+            "status": "verified"
+          },
+          {
+            "slot_item_id": "EXH-0067",
+            "recognized_id": "EXH-0067",
+            "confidence": 0.99792,
+            "status": "verified"
+          },
+          {
+            "slot_item_id": "EXH-0068",
+            "recognized_id": "EXH-0068",
+            "confidence": 0.998888,
+            "status": "verified"
+          },
+          {
+            "slot_item_id": "EXH-0069",
+            "recognized_id": "EXH-0069",
+            "confidence": 0.997105,
+            "status": "verified"
+          },
+          {
+            "slot_item_id": "EXH-0070",
+            "recognized_id": "EXH-0070",
+            "confidence": 0.997947,
+            "status": "verified"
+          },
+          {
+            "slot_item_id": "EXH-0071",
+            "recognized_id": "EXH-0071",
+            "confidence": 0.997695,
+            "status": "verified"
+          },
+          {
+            "slot_item_id": "EXH-0072",
+            "recognized_id": "EXH-0072",
+            "confidence": 0.998641,
+            "status": "verified"
+          }
+        ],
+        "sealed": true,
+        "manifest_id": "MAN-BOX-09-V1-006",
+        "manifest_sha256": "sha256:109eb283ae0a139501a2faa309940fa3e415c98a0a91abe5d2c5053dc6fa8428",
+        "sealed_items": [
+          "EXH-0065",
+          "EXH-0066",
+          "EXH-0067",
+          "EXH-0068",
+          "EXH-0069",
+          "EXH-0070",
+          "EXH-0071",
+          "EXH-0072"
+        ]
+      },
+      {
+        "crate_id": "BOX-10",
+        "planned_items": [
+          "EXH-0073",
+          "EXH-0074",
+          "EXH-0075",
+          "EXH-0076",
+          "EXH-0077",
+          "EXH-0078",
+          "EXH-0079",
+          "EXH-0080"
+        ],
+        "slots": [
+          {
+            "slot_item_id": "EXH-0073",
+            "recognized_id": "EXH-0073",
+            "confidence": 0.99659,
+            "status": "verified"
+          },
+          {
+            "slot_item_id": "EXH-0074",
+            "recognized_id": "EXH-0074",
+            "confidence": 0.998255,
+            "status": "verified"
+          },
+          {
+            "slot_item_id": "EXH-0075",
+            "recognized_id": "EXH-0075",
+            "confidence": 0.997923,
+            "status": "verified"
+          },
+          {
+            "slot_item_id": "EXH-0076",
+            "recognized_id": "EXH-0076",
+            "confidence": 0.997672,
+            "status": "verified"
+          },
+          {
+            "slot_item_id": "EXH-0077",
+            "recognized_id": "EXH-0077",
+            "confidence": 0.998077,
+            "status": "verified"
+          },
+          {
+            "slot_item_id": "EXH-0078",
+            "recognized_id": "EXH-0078",
+            "confidence": 0.997896,
+            "status": "verified"
+          },
+          {
+            "slot_item_id": "EXH-0079",
+            "recognized_id": "EXH-0079",
+            "confidence": 0.998264,
+            "status": "verified"
+          },
+          {
+            "slot_item_id": "EXH-0080",
+            "recognized_id": "EXH-0080",
+            "confidence": 0.998491,
+            "status": "verified"
+          }
+        ],
+        "sealed": true,
+        "manifest_id": "MAN-BOX-10-V1-007",
+        "manifest_sha256": "sha256:c5a4ea31198ff0894d5465009451402dcbd21b92e97169d7ba07e2d6e7d1a78f",
+        "sealed_items": [
+          "EXH-0073",
+          "EXH-0074",
+          "EXH-0075",
+          "EXH-0076",
+          "EXH-0077",
+          "EXH-0078",
+          "EXH-0079",
+          "EXH-0080"
+        ]
+      },
+      {
+        "crate_id": "BOX-11",
+        "planned_items": [
+          "EXH-0081",
+          "EXH-0082",
+          "EXH-0083",
+          "EXH-0084",
+          "EXH-0085",
+          "EXH-0086",
+          "EXH-0087",
+          "EXH-0088"
+        ],
+        "slots": [
+          {
+            "slot_item_id": "EXH-0081",
+            "recognized_id": "EXH-0081",
+            "confidence": 0.998708,
+            "status": "verified"
+          },
+          {
+            "slot_item_id": "EXH-0082",
+            "recognized_id": "EXH-0082",
+            "confidence": 0.99826,
+            "status": "verified"
+          },
+          {
+            "slot_item_id": "EXH-0083",
+            "recognized_id": "EXH-0083",
+            "confidence": 0.998632,
+            "status": "verified"
+          },
+          {
+            "slot_item_id": "EXH-0084",
+            "recognized_id": "EXH-0084",
+            "confidence": 0.998357,
+            "status": "verified"
+          },
+          {
+            "slot_item_id": "EXH-0085",
+            "recognized_id": "EXH-0085",
+            "confidence": 0.996335,
+            "status": "verified"
+          },
+          {
+            "slot_item_id": "EXH-0086",
+            "recognized_id": "EXH-0086",
+            "confidence": 0.995605,
+            "status": "verified"
+          },
+          {
+            "slot_item_id": "EXH-0087",
+            "recognized_id": "EXH-0087",
+            "confidence": 0.998426,
+            "status": "verified"
+          },
+          {
+            "slot_item_id": "EXH-0088",
+            "recognized_id": "EXH-0088",
+            "confidence": 0.998607,
+            "status": "verified"
+          }
+        ],
+        "sealed": true,
+        "manifest_id": "MAN-BOX-11-V1-008",
+        "manifest_sha256": "sha256:3ea1a16f2bbdc9800e6a8803605d1cfdd50f9637dc7f38eff303ec4550fd40fe",
+        "sealed_items": [
+          "EXH-0081",
+          "EXH-0082",
+          "EXH-0083",
+          "EXH-0084",
+          "EXH-0085",
+          "EXH-0086",
+          "EXH-0087",
+          "EXH-0088"
+        ]
+      },
+      {
+        "crate_id": "BOX-12",
+        "planned_items": [
+          "EXH-0089",
+          "EXH-0090",
+          "EXH-0091",
+          "EXH-0092",
+          "EXH-0093",
+          "EXH-0094",
+          "EXH-0095",
+          "EXH-0096"
+        ],
+        "slots": [
+          {
+            "slot_item_id": "EXH-0089",
+            "recognized_id": "EXH-0089",
+            "confidence": 0.997759,
+            "status": "verified"
+          },
+          {
+            "slot_item_id": "EXH-0090",
+            "recognized_id": "EXH-0090",
+            "confidence": 0.99803,
+            "status": "verified"
+          },
+          {
+            "slot_item_id": "EXH-0091",
+            "recognized_id": "EXH-0091",
+            "confidence": 0.998233,
+            "status": "verified"
+          },
+          {
+            "slot_item_id": "EXH-0092",
+            "recognized_id": "EXH-0092",
+            "confidence": 0.998543,
+            "status": "verified"
+          },
+          {
+            "slot_item_id": "EXH-0093",
+            "recognized_id": "EXH-0093",
+            "confidence": 0.997487,
+            "status": "verified"
+          },
+          {
+            "slot_item_id": "EXH-0094",
+            "recognized_id": "EXH-0094",
+            "confidence": 0.998459,
+            "status": "verified"
+          },
+          {
+            "slot_item_id": "EXH-0095",
+            "recognized_id": "EXH-0095",
+            "confidence": 0.997936,
+            "status": "verified"
+          },
+          {
+            "slot_item_id": "EXH-0096",
+            "recognized_id": "EXH-0096",
+            "confidence": 0.998329,
+            "status": "verified"
+          }
+        ],
+        "sealed": true,
+        "manifest_id": "MAN-BOX-12-V1-009",
+        "manifest_sha256": "sha256:6b11c5d1a25ca5469bc488d483d63b474596a1894325cc1d40766c470ff4a873",
+        "sealed_items": [
+          "EXH-0089",
+          "EXH-0090",
+          "EXH-0091",
+          "EXH-0092",
+          "EXH-0093",
+          "EXH-0094",
+          "EXH-0095",
+          "EXH-0096"
+        ]
+      }
+    ],
+    "sealed_manifest_ids": [
+      "MAN-BOX-01-V1-001",
+      "MAN-BOX-03-V1-002",
+      "MAN-BOX-04-V1-003",
+      "MAN-BOX-05-V1-004",
+      "MAN-BOX-07-V1-005",
+      "MAN-BOX-09-V1-006",
+      "MAN-BOX-10-V1-007",
+      "MAN-BOX-11-V1-008",
+      "MAN-BOX-12-V1-009"
+    ],
+    "correction_ids": [],
+    "counts": {
+      "crates_total": 12,
+      "crates_sealed": 9,
+      "review_items": 2,
+      "mispack_slots": 1,
+      "sealed_items": 72,
+      "corrections": 0
+    }
+  },
+  "sealed_manifests": [
+    {
+      "manifest_id": "MAN-BOX-01-V1-001",
+      "crate_id": "BOX-01",
+      "crate_idx": 0,
+      "status": "sealed",
+      "model_version": 1,
+      "model_checksum": "sha256:0172759bc8355328288e7ef4dee208f7e97c374723fbe3fb216c13d3e8fbb81a",
+      "threshold": 0.85,
+      "signer": "收货人·编箱工作台",
+      "sealed_seq": 1,
+      "sealed_at": "2026-12-10T00:39:23+0000",
+      "content_sha256": "sha256:fb228ca766acc39098c169d9e5df8dd9b301a4201b0451804923e890e5ce80cb",
+      "seal_token": "sha256:8e067ea7fc0e7c6a2409e4b558b8f767ac1a9461eecddf15340f09429623e6c4",
+      "entries": [
+        {
+          "slot_item_id": "EXH-0001",
+          "recognized_id": "EXH-0001",
+          "confidence": 0.99824,
+          "agreement": 1.0,
+          "photo_ids": [
+            "PACK-0001-1",
+            "PACK-0001-2",
+            "PACK-0001-3"
+          ]
+        },
+        {
+          "slot_item_id": "EXH-0002",
+          "recognized_id": "EXH-0002",
+          "confidence": 0.997452,
+          "agreement": 1.0,
+          "photo_ids": [
+            "PACK-0002-1",
+            "PACK-0002-2",
+            "PACK-0002-3"
+          ]
+        },
+        {
+          "slot_item_id": "EXH-0003",
+          "recognized_id": "EXH-0003",
+          "confidence": 0.99694,
+          "agreement": 1.0,
+          "photo_ids": [
+            "PACK-0003-1",
+            "PACK-0003-2",
+            "PACK-0003-3"
+          ]
+        },
+        {
+          "slot_item_id": "EXH-0004",
+          "recognized_id": "EXH-0004",
+          "confidence": 0.997522,
+          "agreement": 1.0,
+          "photo_ids": [
+            "PACK-0004-1",
+            "PACK-0004-2",
+            "PACK-0004-3"
+          ]
+        },
+        {
+          "slot_item_id": "EXH-0005",
+          "recognized_id": "EXH-0005",
+          "confidence": 0.998742,
+          "agreement": 1.0,
+          "photo_ids": [
+            "PACK-0005-1",
+            "PACK-0005-2",
+            "PACK-0005-3"
+          ]
+        },
+        {
+          "slot_item_id": "EXH-0006",
+          "recognized_id": "EXH-0006",
+          "confidence": 0.997748,
+          "agreement": 1.0,
+          "photo_ids": [
+            "PACK-0006-1",
+            "PACK-0006-2",
+            "PACK-0006-3"
+          ]
+        },
+        {
+          "slot_item_id": "EXH-0007",
+          "recognized_id": "EXH-0007",
+          "confidence": 0.998224,
+          "agreement": 1.0,
+          "photo_ids": [
+            "PACK-0007-1",
+            "PACK-0007-2",
+            "PACK-0007-3"
+          ]
+        },
+        {
+          "slot_item_id": "EXH-0008",
+          "recognized_id": "EXH-0008",
+          "confidence": 0.998104,
+          "agreement": 1.0,
+          "photo_ids": [
+            "PACK-0008-1",
+            "PACK-0008-2",
+            "PACK-0008-3"
+          ]
+        }
+      ]
+    },
+    {
+      "manifest_id": "MAN-BOX-03-V1-002",
+      "crate_id": "BOX-03",
+      "crate_idx": 2,
+      "status": "sealed",
+      "model_version": 1,
+      "model_checksum": "sha256:0172759bc8355328288e7ef4dee208f7e97c374723fbe3fb216c13d3e8fbb81a",
+      "threshold": 0.85,
+      "signer": "收货人·编箱工作台",
+      "sealed_seq": 2,
+      "sealed_at": "2026-12-10T00:39:23+0000",
+      "content_sha256": "sha256:3f507e1b5821be1e5e52405399a64d46b20a79fbc9076271b9cb5ca4805cb392",
+      "seal_token": "sha256:51194757c85361e53f6eef20bb4f4907fdcbf4ffc468cea606117726ce26161c",
+      "entries": [
+        {
+          "slot_item_id": "EXH-0017",
+          "recognized_id": "EXH-0017",
+          "confidence": 0.998387,
+          "agreement": 1.0,
+          "photo_ids": [
+            "PACK-0017-1",
+            "PACK-0017-2",
+            "PACK-0017-3"
+          ]
+        },
+        {
+          "slot_item_id": "EXH-0018",
+          "recognized_id": "EXH-0018",
+          "confidence": 0.997635,
+          "agreement": 1.0,
+          "photo_ids": [
+            "PACK-0018-1",
+            "PACK-0018-2",
+            "PACK-0018-3"
+          ]
+        },
+        {
+          "slot_item_id": "EXH-0019",
+          "recognized_id": "EXH-0019",
+          "confidence": 0.997931,
+          "agreement": 1.0,
+          "photo_ids": [
+            "PACK-0019-1",
+            "PACK-0019-2",
+            "PACK-0019-3"
+          ]
+        },
+        {
+          "slot_item_id": "EXH-0020",
+          "recognized_id": "EXH-0020",
+          "confidence": 0.99868,
+          "agreement": 1.0,
+          "photo_ids": [
+            "PACK-0020-1",
+            "PACK-0020-2",
+            "PACK-0020-3"
+          ]
+        },
+        {
+          "slot_item_id": "EXH-0021",
+          "recognized_id": "EXH-0021",
+          "confidence": 0.998325,
+          "agreement": 1.0,
+          "photo_ids": [
+            "PACK-0021-1",
+            "PACK-0021-2",
+            "PACK-0021-3"
+          ]
+        },
+        {
+          "slot_item_id": "EXH-0022",
+          "recognized_id": "EXH-0022",
+          "confidence": 0.99764,
+          "agreement": 1.0,
+          "photo_ids": [
+            "PACK-0022-1",
+            "PACK-0022-2",
+            "PACK-0022-3"
+          ]
+        },
+        {
+          "slot_item_id": "EXH-0023",
+          "recognized_id": "EXH-0023",
+          "confidence": 0.997065,
+          "agreement": 1.0,
+          "photo_ids": [
+            "PACK-0023-1",
+            "PACK-0023-2",
+            "PACK-0023-3"
+          ]
+        },
+        {
+          "slot_item_id": "EXH-0024",
+          "recognized_id": "EXH-0024",
+          "confidence": 0.997925,
+          "agreement": 1.0,
+          "photo_ids": [
+            "PACK-0024-1",
+            "PACK-0024-2",
+            "PACK-0024-3"
+          ]
+        }
+      ]
+    },
+    {
+      "manifest_id": "MAN-BOX-04-V1-003",
+      "crate_id": "BOX-04",
+      "crate_idx": 3,
+      "status": "sealed",
+      "model_version": 1,
+      "model_checksum": "sha256:0172759bc8355328288e7ef4dee208f7e97c374723fbe3fb216c13d3e8fbb81a",
+      "threshold": 0.85,
+      "signer": "收货人·编箱工作台",
+      "sealed_seq": 3,
+      "sealed_at": "2026-12-10T00:39:23+0000",
+      "content_sha256": "sha256:6a69e7253a61ddfc76694daa55502e0afba690445866d6c5ba0e3c29c26073c5",
+      "seal_token": "sha256:0262d23eba8e5b9a98aa7bc821badbe22fc9ac8106e014b4baecd3e03832b77b",
+      "entries": [
+        {
+          "slot_item_id": "EXH-0025",
+          "recognized_id": "EXH-0025",
+          "confidence": 0.997452,
+          "agreement": 1.0,
+          "photo_ids": [
+            "PACK-0025-1",
+            "PACK-0025-2",
+            "PACK-0025-3"
+          ]
+        },
+        {
+          "slot_item_id": "EXH-0026",
+          "recognized_id": "EXH-0026",
+          "confidence": 0.998231,
+          "agreement": 1.0,
+          "photo_ids": [
+            "PACK-0026-1",
+            "PACK-0026-2",
+            "PACK-0026-3"
+          ]
+        },
+        {
+          "slot_item_id": "EXH-0027",
+          "recognized_id": "EXH-0027",
+          "confidence": 0.99823,
+          "agreement": 1.0,
+          "photo_ids": [
+            "PACK-0027-1",
+            "PACK-0027-2",
+            "PACK-0027-3"
+          ]
+        },
+        {
+          "slot_item_id": "EXH-0028",
+          "recognized_id": "EXH-0028",
+          "confidence": 0.997601,
+          "agreement": 1.0,
+          "photo_ids": [
+            "PACK-0028-1",
+            "PACK-0028-2",
+            "PACK-0028-3"
+          ]
+        },
+        {
+          "slot_item_id": "EXH-0029",
+          "recognized_id": "EXH-0029",
+          "confidence": 0.99783,
+          "agreement": 1.0,
+          "photo_ids": [
+            "PACK-0029-1",
+            "PACK-0029-2",
+            "PACK-0029-3"
+          ]
+        },
+        {
+          "slot_item_id": "EXH-0030",
+          "recognized_id": "EXH-0030",
+          "confidence": 0.997336,
+          "agreement": 1.0,
+          "photo_ids": [
+            "PACK-0030-1",
+            "PACK-0030-2",
+            "PACK-0030-3"
+          ]
+        },
+        {
+          "slot_item_id": "EXH-0031",
+          "recognized_id": "EXH-0031",
+          "confidence": 0.995697,
+          "agreement": 1.0,
+          "photo_ids": [
+            "PACK-0031-1",
+            "PACK-0031-2",
+            "PACK-0031-3"
+          ]
+        },
+        {
+          "slot_item_id": "EXH-0032",
+          "recognized_id": "EXH-0032",
+          "confidence": 0.998202,
+          "agreement": 1.0,
+          "photo_ids": [
+            "PACK-0032-1",
+            "PACK-0032-2",
+            "PACK-0032-3"
+          ]
+        }
+      ]
+    },
+    {
+      "manifest_id": "MAN-BOX-05-V1-004",
+      "crate_id": "BOX-05",
+      "crate_idx": 4,
+      "status": "sealed",
+      "model_version": 1,
+      "model_checksum": "sha256:0172759bc8355328288e7ef4dee208f7e97c374723fbe3fb216c13d3e8fbb81a",
+      "threshold": 0.85,
+      "signer": "收货人·编箱工作台",
+      "sealed_seq": 4,
+      "sealed_at": "2026-12-10T00:39:23+0000",
+      "content_sha256": "sha256:7a60f4e172323fec1c23b4ca3171935c608bda8a047fdf950c869b76ee1a4887",
+      "seal_token": "sha256:59399a549e9462902c476c26ae3de5144bc134deae3acc14e5185ec98f7428a5",
+      "entries": [
+        {
+          "slot_item_id": "EXH-0033",
+          "recognized_id": "EXH-0033",
+          "confidence": 0.998083,
+          "agreement": 1.0,
+          "photo_ids": [
+            "PACK-0033-1",
+            "PACK-0033-2",
+            "PACK-0033-3"
+          ]
+        },
+        {
+          "slot_item_id": "EXH-0034",
+          "recognized_id": "EXH-0034",
+          "confidence": 0.997115,
+          "agreement": 1.0,
+          "photo_ids": [
+            "PACK-0034-1",
+            "PACK-0034-2",
+            "PACK-0034-3"
+          ]
+        },
+        {
+          "slot_item_id": "EXH-0035",
+          "recognized_id": "EXH-0035",
+          "confidence": 0.997584,
+          "agreement": 1.0,
+          "photo_ids": [
+            "PACK-0035-1",
+            "PACK-0035-2",
+            "PACK-0035-3"
+          ]
+        },
+        {
+          "slot_item_id": "EXH-0036",
+          "recognized_id": "EXH-0036",
+          "confidence": 0.998432,
+          "agreement": 1.0,
+          "photo_ids": [
+            "PACK-0036-1",
+            "PACK-0036-2",
+            "PACK-0036-3"
+          ]
+        },
+        {
+          "slot_item_id": "EXH-0037",
+          "recognized_id": "EXH-0037",
+          "confidence": 0.998118,
+          "agreement": 1.0,
+          "photo_ids": [
+            "PACK-0037-1",
+            "PACK-0037-2",
+            "PACK-0037-3"
+          ]
+        },
+        {
+          "slot_item_id": "EXH-0038",
+          "recognized_id": "EXH-0038",
+          "confidence": 0.99856,
+          "agreement": 1.0,
+          "photo_ids": [
+            "PACK-0038-1",
+            "PACK-0038-2",
+            "PACK-0038-3"
+          ]
+        },
+        {
+          "slot_item_id": "EXH-0039",
+          "recognized_id": "EXH-0039",
+          "confidence": 0.998164,
+          "agreement": 1.0,
+          "photo_ids": [
+            "PACK-0039-1",
+            "PACK-0039-2",
+            "PACK-0039-3"
+          ]
+        },
+        {
+          "slot_item_id": "EXH-0040",
+          "recognized_id": "EXH-0040",
+          "confidence": 0.998355,
+          "agreement": 1.0,
+          "photo_ids": [
+            "PACK-0040-1",
+            "PACK-0040-2",
+            "PACK-0040-3"
+          ]
+        }
+      ]
+    },
+    {
+      "manifest_id": "MAN-BOX-07-V1-005",
+      "crate_id": "BOX-07",
+      "crate_idx": 6,
+      "status": "sealed",
+      "model_version": 1,
+      "model_checksum": "sha256:0172759bc8355328288e7ef4dee208f7e97c374723fbe3fb216c13d3e8fbb81a",
+      "threshold": 0.85,
+      "signer": "收货人·编箱工作台",
+      "sealed_seq": 5,
+      "sealed_at": "2026-12-10T00:39:23+0000",
+      "content_sha256": "sha256:67c806969531a11163028f8bac1dc3deba06fa16e78dd4a969cbb62849b3bc69",
+      "seal_token": "sha256:1c9236fda239a41cb6316880dcaffeb4e35877fc968d6ea273bbe5f41e98499f",
+      "entries": [
+        {
+          "slot_item_id": "EXH-0049",
+          "recognized_id": "EXH-0049",
+          "confidence": 0.998525,
+          "agreement": 1.0,
+          "photo_ids": [
+            "PACK-0049-1",
+            "PACK-0049-2",
+            "PACK-0049-3"
+          ]
+        },
+        {
+          "slot_item_id": "EXH-0050",
+          "recognized_id": "EXH-0050",
+          "confidence": 0.998266,
+          "agreement": 1.0,
+          "photo_ids": [
+            "PACK-0050-1",
+            "PACK-0050-2",
+            "PACK-0050-3"
+          ]
+        },
+        {
+          "slot_item_id": "EXH-0051",
+          "recognized_id": "EXH-0051",
+          "confidence": 0.998479,
+          "agreement": 1.0,
+          "photo_ids": [
+            "PACK-0051-1",
+            "PACK-0051-2",
+            "PACK-0051-3"
+          ]
+        },
+        {
+          "slot_item_id": "EXH-0052",
+          "recognized_id": "EXH-0052",
+          "confidence": 0.998085,
+          "agreement": 1.0,
+          "photo_ids": [
+            "PACK-0052-1",
+            "PACK-0052-2",
+            "PACK-0052-3"
+          ]
+        },
+        {
+          "slot_item_id": "EXH-0053",
+          "recognized_id": "EXH-0053",
+          "confidence": 0.998021,
+          "agreement": 1.0,
+          "photo_ids": [
+            "PACK-0053-1",
+            "PACK-0053-2",
+            "PACK-0053-3"
+          ]
+        },
+        {
+          "slot_item_id": "EXH-0054",
+          "recognized_id": "EXH-0054",
+          "confidence": 0.99763,
+          "agreement": 1.0,
+          "photo_ids": [
+            "PACK-0054-1",
+            "PACK-0054-2",
+            "PACK-0054-3"
+          ]
+        },
+        {
+          "slot_item_id": "EXH-0055",
+          "recognized_id": "EXH-0055",
+          "confidence": 0.997986,
+          "agreement": 1.0,
+          "photo_ids": [
+            "PACK-0055-1",
+            "PACK-0055-2",
+            "PACK-0055-3"
+          ]
+        },
+        {
+          "slot_item_id": "EXH-0056",
+          "recognized_id": "EXH-0056",
+          "confidence": 0.998562,
+          "agreement": 1.0,
+          "photo_ids": [
+            "PACK-0056-1",
+            "PACK-0056-2",
+            "PACK-0056-3"
+          ]
+        }
+      ]
+    },
+    {
+      "manifest_id": "MAN-BOX-09-V1-006",
+      "crate_id": "BOX-09",
+      "crate_idx": 8,
+      "status": "sealed",
+      "model_version": 1,
+      "model_checksum": "sha256:0172759bc8355328288e7ef4dee208f7e97c374723fbe3fb216c13d3e8fbb81a",
+      "threshold": 0.85,
+      "signer": "收货人·编箱工作台",
+      "sealed_seq": 6,
+      "sealed_at": "2026-12-10T00:39:23+0000",
+      "content_sha256": "sha256:109eb283ae0a139501a2faa309940fa3e415c98a0a91abe5d2c5053dc6fa8428",
+      "seal_token": "sha256:039768935e0a1f5c7f04118f3e1ab92bb03f2eab3c0e789b3b6b4d06fa1952cf",
+      "entries": [
+        {
+          "slot_item_id": "EXH-0065",
+          "recognized_id": "EXH-0065",
+          "confidence": 0.998075,
+          "agreement": 1.0,
+          "photo_ids": [
+            "PACK-0065-1",
+            "PACK-0065-2",
+            "PACK-0065-3"
+          ]
+        },
+        {
+          "slot_item_id": "EXH-0066",
+          "recognized_id": "EXH-0066",
+          "confidence": 0.997274,
+          "agreement": 1.0,
+          "photo_ids": [
+            "PACK-0066-1",
+            "PACK-0066-2",
+            "PACK-0066-3"
+          ]
+        },
+        {
+          "slot_item_id": "EXH-0067",
+          "recognized_id": "EXH-0067",
+          "confidence": 0.99792,
+          "agreement": 1.0,
+          "photo_ids": [
+            "PACK-0067-1",
+            "PACK-0067-2",
+            "PACK-0067-3"
+          ]
+        },
+        {
+          "slot_item_id": "EXH-0068",
+          "recognized_id": "EXH-0068",
+          "confidence": 0.998888,
+          "agreement": 1.0,
+          "photo_ids": [
+            "PACK-0068-1",
+            "PACK-0068-2",
+            "PACK-0068-3"
+          ]
+        },
+        {
+          "slot_item_id": "EXH-0069",
+          "recognized_id": "EXH-0069",
+          "confidence": 0.997105,
+          "agreement": 1.0,
+          "photo_ids": [
+            "PACK-0069-1",
+            "PACK-0069-2",
+            "PACK-0069-3"
+          ]
+        },
+        {
+          "slot_item_id": "EXH-0070",
+          "recognized_id": "EXH-0070",
+          "confidence": 0.997947,
+          "agreement": 1.0,
+          "photo_ids": [
+            "PACK-0070-1",
+            "PACK-0070-2",
+            "PACK-0070-3"
+          ]
+        },
+        {
+          "slot_item_id": "EXH-0071",
+          "recognized_id": "EXH-0071",
+          "confidence": 0.997695,
+          "agreement": 1.0,
+          "photo_ids": [
+            "PACK-0071-1",
+            "PACK-0071-2",
+            "PACK-0071-3"
+          ]
+        },
+        {
+          "slot_item_id": "EXH-0072",
+          "recognized_id": "EXH-0072",
+          "confidence": 0.998641,
+          "agreement": 1.0,
+          "photo_ids": [
+            "PACK-0072-1",
+            "PACK-0072-2",
+            "PACK-0072-3"
+          ]
+        }
+      ]
+    },
+    {
+      "manifest_id": "MAN-BOX-10-V1-007",
+      "crate_id": "BOX-10",
+      "crate_idx": 9,
+      "status": "sealed",
+      "model_version": 1,
+      "model_checksum": "sha256:0172759bc8355328288e7ef4dee208f7e97c374723fbe3fb216c13d3e8fbb81a",
+      "threshold": 0.85,
+      "signer": "收货人·编箱工作台",
+      "sealed_seq": 7,
+      "sealed_at": "2026-12-10T00:39:23+0000",
+      "content_sha256": "sha256:c5a4ea31198ff0894d5465009451402dcbd21b92e97169d7ba07e2d6e7d1a78f",
+      "seal_token": "sha256:c224f4094ea3868e6027769c037eb0b7af15cf11eb1891d814180bfe61b29cae",
+      "entries": [
+        {
+          "slot_item_id": "EXH-0073",
+          "recognized_id": "EXH-0073",
+          "confidence": 0.99659,
+          "agreement": 1.0,
+          "photo_ids": [
+            "PACK-0073-1",
+            "PACK-0073-2",
+            "PACK-0073-3"
+          ]
+        },
+        {
+          "slot_item_id": "EXH-0074",
+          "recognized_id": "EXH-0074",
+          "confidence": 0.998255,
+          "agreement": 1.0,
+          "photo_ids": [
+            "PACK-0074-1",
+            "PACK-0074-2",
+            "PACK-0074-3"
+          ]
+        },
+        {
+          "slot_item_id": "EXH-0075",
+          "recognized_id": "EXH-0075",
+          "confidence": 0.997923,
+          "agreement": 1.0,
+          "photo_ids": [
+            "PACK-0075-1",
+            "PACK-0075-2",
+            "PACK-0075-3"
+          ]
+        },
+        {
+          "slot_item_id": "EXH-0076",
+          "recognized_id": "EXH-0076",
+          "confidence": 0.997672,
+          "agreement": 1.0,
+          "photo_ids": [
+            "PACK-0076-1",
+            "PACK-0076-2",
+            "PACK-0076-3"
+          ]
+        },
+        {
+          "slot_item_id": "EXH-0077",
+          "recognized_id": "EXH-0077",
+          "confidence": 0.998077,
+          "agreement": 1.0,
+          "photo_ids": [
+            "PACK-0077-1",
+            "PACK-0077-2",
+            "PACK-0077-3"
+          ]
+        },
+        {
+          "slot_item_id": "EXH-0078",
+          "recognized_id": "EXH-0078",
+          "confidence": 0.997896,
+          "agreement": 1.0,
+          "photo_ids": [
+            "PACK-0078-1",
+            "PACK-0078-2",
+            "PACK-0078-3"
+          ]
+        },
+        {
+          "slot_item_id": "EXH-0079",
+          "recognized_id": "EXH-0079",
+          "confidence": 0.998264,
+          "agreement": 1.0,
+          "photo_ids": [
+            "PACK-0079-1",
+            "PACK-0079-2",
+            "PACK-0079-3"
+          ]
+        },
+        {
+          "slot_item_id": "EXH-0080",
+          "recognized_id": "EXH-0080",
+          "confidence": 0.998491,
+          "agreement": 1.0,
+          "photo_ids": [
+            "PACK-0080-1",
+            "PACK-0080-2",
+            "PACK-0080-3"
+          ]
+        }
+      ]
+    },
+    {
+      "manifest_id": "MAN-BOX-11-V1-008",
+      "crate_id": "BOX-11",
+      "crate_idx": 10,
+      "status": "sealed",
+      "model_version": 1,
+      "model_checksum": "sha256:0172759bc8355328288e7ef4dee208f7e97c374723fbe3fb216c13d3e8fbb81a",
+      "threshold": 0.85,
+      "signer": "收货人·编箱工作台",
+      "sealed_seq": 8,
+      "sealed_at": "2026-12-10T00:39:23+0000",
+      "content_sha256": "sha256:3ea1a16f2bbdc9800e6a8803605d1cfdd50f9637dc7f38eff303ec4550fd40fe",
+      "seal_token": "sha256:a842ee211674622061c944457ac1dfaeb051a05c56b003a122c793f657039b35",
+      "entries": [
+        {
+          "slot_item_id": "EXH-0081",
+          "recognized_id": "EXH-0081",
+          "confidence": 0.998708,
+          "agreement": 1.0,
+          "photo_ids": [
+            "PACK-0081-1",
+            "PACK-0081-2",
+            "PACK-0081-3"
+          ]
+        },
+        {
+          "slot_item_id": "EXH-0082",
+          "recognized_id": "EXH-0082",
+          "confidence": 0.99826,
+          "agreement": 1.0,
+          "photo_ids": [
+            "PACK-0082-1",
+            "PACK-0082-2",
+            "PACK-0082-3"
+          ]
+        },
+        {
+          "slot_item_id": "EXH-0083",
+          "recognized_id": "EXH-0083",
+          "confidence": 0.998632,
+          "agreement": 1.0,
+          "photo_ids": [
+            "PACK-0083-1",
+            "PACK-0083-2",
+            "PACK-0083-3"
+          ]
+        },
+        {
+          "slot_item_id": "EXH-0084",
+          "recognized_id": "EXH-0084",
+          "confidence": 0.998357,
+          "agreement": 1.0,
+          "photo_ids": [
+            "PACK-0084-1",
+            "PACK-0084-2",
+            "PACK-0084-3"
+          ]
+        },
+        {
+          "slot_item_id": "EXH-0085",
+          "recognized_id": "EXH-0085",
+          "confidence": 0.996335,
+          "agreement": 1.0,
+          "photo_ids": [
+            "PACK-0085-1",
+            "PACK-0085-2",
+            "PACK-0085-3"
+          ]
+        },
+        {
+          "slot_item_id": "EXH-0086",
+          "recognized_id": "EXH-0086",
+          "confidence": 0.995605,
+          "agreement": 1.0,
+          "photo_ids": [
+            "PACK-0086-1",
+            "PACK-0086-2",
+            "PACK-0086-3"
+          ]
+        },
+        {
+          "slot_item_id": "EXH-0087",
+          "recognized_id": "EXH-0087",
+          "confidence": 0.998426,
+          "agreement": 1.0,
+          "photo_ids": [
+            "PACK-0087-1",
+            "PACK-0087-2",
+            "PACK-0087-3"
+          ]
+        },
+        {
+          "slot_item_id": "EXH-0088",
+          "recognized_id": "EXH-0088",
+          "confidence": 0.998607,
+          "agreement": 1.0,
+          "photo_ids": [
+            "PACK-0088-1",
+            "PACK-0088-2",
+            "PACK-0088-3"
+          ]
+        }
+      ]
+    },
+    {
+      "manifest_id": "MAN-BOX-12-V1-009",
+      "crate_id": "BOX-12",
+      "crate_idx": 11,
+      "status": "sealed",
+      "model_version": 1,
+      "model_checksum": "sha256:0172759bc8355328288e7ef4dee208f7e97c374723fbe3fb216c13d3e8fbb81a",
+      "threshold": 0.85,
+      "signer": "收货人·编箱工作台",
+      "sealed_seq": 9,
+      "sealed_at": "2026-12-10T00:39:23+0000",
+      "content_sha256": "sha256:6b11c5d1a25ca5469bc488d483d63b474596a1894325cc1d40766c470ff4a873",
+      "seal_token": "sha256:c7de725f9c4272bf03f91d6736f918e45cf54411a7aada3b86a60425f44a4e1a",
+      "entries": [
+        {
+          "slot_item_id": "EXH-0089",
+          "recognized_id": "EXH-0089",
+          "confidence": 0.997759,
+          "agreement": 1.0,
+          "photo_ids": [
+            "PACK-0089-1",
+            "PACK-0089-2",
+            "PACK-0089-3"
+          ]
+        },
+        {
+          "slot_item_id": "EXH-0090",
+          "recognized_id": "EXH-0090",
+          "confidence": 0.99803,
+          "agreement": 1.0,
+          "photo_ids": [
+            "PACK-0090-1",
+            "PACK-0090-2",
+            "PACK-0090-3"
+          ]
+        },
+        {
+          "slot_item_id": "EXH-0091",
+          "recognized_id": "EXH-0091",
+          "confidence": 0.998233,
+          "agreement": 1.0,
+          "photo_ids": [
+            "PACK-0091-1",
+            "PACK-0091-2",
+            "PACK-0091-3"
+          ]
+        },
+        {
+          "slot_item_id": "EXH-0092",
+          "recognized_id": "EXH-0092",
+          "confidence": 0.998543,
+          "agreement": 1.0,
+          "photo_ids": [
+            "PACK-0092-1",
+            "PACK-0092-2",
+            "PACK-0092-3"
+          ]
+        },
+        {
+          "slot_item_id": "EXH-0093",
+          "recognized_id": "EXH-0093",
+          "confidence": 0.997487,
+          "agreement": 1.0,
+          "photo_ids": [
+            "PACK-0093-1",
+            "PACK-0093-2",
+            "PACK-0093-3"
+          ]
+        },
+        {
+          "slot_item_id": "EXH-0094",
+          "recognized_id": "EXH-0094",
+          "confidence": 0.998459,
+          "agreement": 1.0,
+          "photo_ids": [
+            "PACK-0094-1",
+            "PACK-0094-2",
+            "PACK-0094-3"
+          ]
+        },
+        {
+          "slot_item_id": "EXH-0095",
+          "recognized_id": "EXH-0095",
+          "confidence": 0.997936,
+          "agreement": 1.0,
+          "photo_ids": [
+            "PACK-0095-1",
+            "PACK-0095-2",
+            "PACK-0095-3"
+          ]
+        },
+        {
+          "slot_item_id": "EXH-0096",
+          "recognized_id": "EXH-0096",
+          "confidence": 0.998329,
+          "agreement": 1.0,
+          "photo_ids": [
+            "PACK-0096-1",
+            "PACK-0096-2",
+            "PACK-0096-3"
+          ]
+        }
+      ]
+    }
+  ],
+  "blocked_held_seal_attempts": [
+    {
+      "crate_id": "BOX-02",
+      "blocked": true,
+      "reason": "BOX-02 仍有 1 个未核验槽位（['EXH-0014']），禁止落签"
+    },
+    {
+      "crate_id": "BOX-06",
+      "blocked": true,
+      "reason": "BOX-06 仍有 1 个未核验槽位（['EXH-0045']），禁止落签"
+    },
+    {
+      "crate_id": "BOX-08",
+      "blocked": true,
+      "reason": "BOX-08 仍有 1 个未核验槽位（['EXH-0061']），禁止落签"
+    }
+  ],
+  "calibrations": [
+    {
+      "sequence": 2,
+      "victim_idx": 6,
+      "victim_item_id": "EXH-0007",
+      "wrong_label_item_id": "EXH-0031",
+      "calibration_photo_ids": [
+        "CAL-0007-1",
+        "CAL-0007-2"
+      ],
+      "calibration_receipt_stats": {
+        "submitted": 212,
+        "accepted_receipts": 194,
+        "unique_photos": 194,
+        "duplicate_receipts": 16,
+        "duplicate_photos": 2,
+        "voided_receipts": 0
+      },
+      "voided_wrong_receipt_ids": [
+        "RCV-00013",
+        "RCV-00014"
+      ],
+      "from_version": 1,
+      "to_version": 2,
+      "new_checksum": "sha256:b9afd93dc33d6f694e62b645d029c64667b4177e8e2d9ffd16b7eae7b114d9df",
+      "materially_changed_items": [
+        "EXH-0007",
+        "EXH-0031"
+      ],
+      "confidence_delta_on_holdout": {
+        "EXH-0007": 0.000174,
+        "EXH-0031": 0.001069
+      },
+      "wall_perf_counter": 3625.53
+    },
+    {
+      "sequence": 3,
+      "victim_idx": 22,
+      "victim_item_id": "EXH-0023",
+      "wrong_label_item_id": "EXH-0054",
+      "calibration_photo_ids": [
+        "CAL-0023-1",
+        "CAL-0023-2"
+      ],
+      "calibration_receipt_stats": {
+        "submitted": 214,
+        "accepted_receipts": 196,
+        "unique_photos": 196,
+        "duplicate_receipts": 16,
+        "duplicate_photos": 2,
+        "voided_receipts": 2
+      },
+      "voided_wrong_receipt_ids": [
+        "RCV-00045",
+        "RCV-00046"
+      ],
+      "from_version": 2,
+      "to_version": 3,
+      "new_checksum": "sha256:d42e6da587d0b97b924f712b4973851c8d86365522973718f202ae0ea0ecaf1f",
+      "materially_changed_items": [
+        "EXH-0023",
+        "EXH-0054"
+      ],
+      "confidence_delta_on_holdout": {
+        "EXH-0023": 0.000799,
+        "EXH-0054": 0.000611
+      },
+      "wall_perf_counter": 3625.534
+    }
+  ],
+  "stale_submission": {
+    "seat_id": "PACK-SEAT-B（晚交进程）",
+    "submitted_model_version": 2,
+    "latest_model_version": 3,
+    "accepted": false,
+    "reason": "stale_model_version: submitted v2 != latest v3",
+    "payload_preview": [
+      {
+        "item_id": "EXH-0009",
+        "m2_recognized": "EXH-0009",
+        "m2_confidence": 0.998616
+      },
+      {
+        "item_id": "EXH-0010",
+        "m2_recognized": "EXH-0010",
+        "m2_confidence": 0.997251
+      },
+      {
+        "item_id": "EXH-0011",
+        "m2_recognized": "EXH-0011",
+        "m2_confidence": 0.997795
+      }
+    ]
+  },
+  "current_submission_accepted": true,
+  "latest_unsealed_verification": [
+    {
+      "item_id": "EXH-0009",
+      "model_version": 3,
+      "recognized_id": "EXH-0009",
+      "confidence": 0.998617,
+      "agreement": 1.0,
+      "photo_count": 3,
+      "passed": true
+    },
+    {
+      "item_id": "EXH-0010",
+      "model_version": 3,
+      "recognized_id": "EXH-0010",
+      "confidence": 0.997254,
+      "agreement": 1.0,
+      "photo_count": 3,
+      "passed": true
+    },
+    {
+      "item_id": "EXH-0011",
+      "model_version": 3,
+      "recognized_id": "EXH-0011",
+      "confidence": 0.997794,
+      "agreement": 1.0,
+      "photo_count": 3,
+      "passed": true
+    },
+    {
+      "item_id": "EXH-0012",
+      "model_version": 3,
+      "recognized_id": "EXH-0012",
+      "confidence": 0.998088,
+      "agreement": 1.0,
+      "photo_count": 3,
+      "passed": true
+    },
+    {
+      "item_id": "EXH-0013",
+      "model_version": 3,
+      "recognized_id": "EXH-0013",
+      "confidence": 0.998086,
+      "agreement": 1.0,
+      "photo_count": 3,
+      "passed": true
+    },
+    {
+      "item_id": "EXH-0014",
+      "model_version": 3,
+      "recognized_id": "EXH-0014",
+      "confidence": 0.328003,
+      "agreement": 0.666667,
+      "photo_count": 3,
+      "passed": false
+    },
+    {
+      "item_id": "EXH-0015",
+      "model_version": 3,
+      "recognized_id": "EXH-0015",
+      "confidence": 0.998043,
+      "agreement": 1.0,
+      "photo_count": 3,
+      "passed": true
+    },
+    {
+      "item_id": "EXH-0016",
+      "model_version": 3,
+      "recognized_id": "EXH-0016",
+      "confidence": 0.998174,
+      "agreement": 1.0,
+      "photo_count": 3,
+      "passed": true
+    },
+    {
+      "item_id": "EXH-0041",
+      "model_version": 3,
+      "recognized_id": "EXH-0041",
+      "confidence": 0.996999,
+      "agreement": 1.0,
+      "photo_count": 3,
+      "passed": true
+    },
+    {
+      "item_id": "EXH-0042",
+      "model_version": 3,
+      "recognized_id": "EXH-0042",
+      "confidence": 0.998489,
+      "agreement": 1.0,
+      "photo_count": 3,
+      "passed": true
+    },
+    {
+      "item_id": "EXH-0043",
+      "model_version": 3,
+      "recognized_id": "EXH-0043",
+      "confidence": 0.998048,
+      "agreement": 1.0,
+      "photo_count": 3,
+      "passed": true
+    },
+    {
+      "item_id": "EXH-0044",
+      "model_version": 3,
+      "recognized_id": "EXH-0044",
+      "confidence": 0.997214,
+      "agreement": 1.0,
+      "photo_count": 3,
+      "passed": true
+    },
+    {
+      "item_id": "EXH-0045",
+      "model_version": 3,
+      "recognized_id": "EXH-0046",
+      "confidence": 0.998861,
+      "agreement": 1.0,
+      "photo_count": 3,
+      "passed": true
+    },
+    {
+      "item_id": "EXH-0046",
+      "model_version": 3,
+      "recognized_id": "EXH-0046",
+      "confidence": 0.998861,
+      "agreement": 1.0,
+      "photo_count": 3,
+      "passed": true
+    },
+    {
+      "item_id": "EXH-0047",
+      "model_version": 3,
+      "recognized_id": "EXH-0047",
+      "confidence": 0.998044,
+      "agreement": 1.0,
+      "photo_count": 3,
+      "passed": true
+    },
+    {
+      "item_id": "EXH-0048",
+      "model_version": 3,
+      "recognized_id": "EXH-0048",
+      "confidence": 0.998393,
+      "agreement": 1.0,
+      "photo_count": 3,
+      "passed": true
+    },
+    {
+      "item_id": "EXH-0057",
+      "model_version": 3,
+      "recognized_id": "EXH-0057",
+      "confidence": 0.998116,
+      "agreement": 1.0,
+      "photo_count": 3,
+      "passed": true
+    },
+    {
+      "item_id": "EXH-0058",
+      "model_version": 3,
+      "recognized_id": "EXH-0058",
+      "confidence": 0.998011,
+      "agreement": 1.0,
+      "photo_count": 3,
+      "passed": true
+    },
+    {
+      "item_id": "EXH-0059",
+      "model_version": 3,
+      "recognized_id": "EXH-0059",
+      "confidence": 0.998158,
+      "agreement": 1.0,
+      "photo_count": 3,
+      "passed": true
+    },
+    {
+      "item_id": "EXH-0060",
+      "model_version": 3,
+      "recognized_id": "EXH-0060",
+      "confidence": 0.997533,
+      "agreement": 1.0,
+      "photo_count": 3,
+      "passed": true
+    },
+    {
+      "item_id": "EXH-0061",
+      "model_version": 3,
+      "recognized_id": "EXH-0061",
+      "confidence": 0.356339,
+      "agreement": 0.666667,
+      "photo_count": 3,
+      "passed": false
+    },
+    {
+      "item_id": "EXH-0062",
+      "model_version": 3,
+      "recognized_id": "EXH-0062",
+      "confidence": 0.998098,
+      "agreement": 1.0,
+      "photo_count": 3,
+      "passed": true
+    },
+    {
+      "item_id": "EXH-0063",
+      "model_version": 3,
+      "recognized_id": "EXH-0063",
+      "confidence": 0.997872,
+      "agreement": 1.0,
+      "photo_count": 3,
+      "passed": true
+    },
+    {
+      "item_id": "EXH-0064",
+      "model_version": 3,
+      "recognized_id": "EXH-0064",
+      "confidence": 0.998208,
+      "agreement": 1.0,
+      "photo_count": 3,
+      "passed": true
+    }
+  ],
+  "corrections": [
+    {
+      "correction_id": "COR-0001-3b72ca",
+      "manifest_id": "MAN-BOX-01-V1-001",
+      "crate_id": "BOX-01",
+      "original_content_sha256": "sha256:fb228ca766acc39098c169d9e5df8dd9b301a4201b0451804923e890e5ce80cb",
+      "reason": "封签贴错校准：EXH-0007 的封签原误标为 EXH-0031，先后校准后以最新模型 M3 为准",
+      "changes": [
+        {
+          "type": "seal_label_correction",
+          "item_id": "EXH-0007",
+          "wrong_label": "EXH-0031",
+          "corrected_label": "EXH-0007",
+          "calibration_model_version": 3,
+          "evidence_photo_ids": [
+            "CAL-0007-1",
+            "CAL-0007-2"
+          ],
+          "manifest_entries_unchanged": true
+        }
+      ],
+      "model_version": 3,
+      "opened_at": "2026-12-10T00:39:23+0000",
+      "status": "issued"
+    },
+    {
+      "correction_id": "COR-0002-641f40",
+      "manifest_id": "MAN-BOX-03-V1-002",
+      "crate_id": "BOX-03",
+      "original_content_sha256": "sha256:3f507e1b5821be1e5e52405399a64d46b20a79fbc9076271b9cb5ca4805cb392",
+      "reason": "封签贴错校准：EXH-0023 的封签原误标为 EXH-0054，先后校准后以最新模型 M3 为准",
+      "changes": [
+        {
+          "type": "seal_label_correction",
+          "item_id": "EXH-0023",
+          "wrong_label": "EXH-0054",
+          "corrected_label": "EXH-0023",
+          "calibration_model_version": 3,
+          "evidence_photo_ids": [
+            "CAL-0023-1",
+            "CAL-0023-2"
+          ],
+          "manifest_entries_unchanged": true
+        }
+      ],
+      "model_version": 3,
+      "opened_at": "2026-12-10T00:39:23+0000",
+      "status": "issued"
+    }
+  ],
+  "immutability_checks": [
+    {
+      "manifest_id": "MAN-BOX-01-V1-001",
+      "crate_id": "BOX-01",
+      "amend_directly_blocked": true,
+      "sha_before": "sha256:fb228ca766acc39098c169d9e5df8dd9b301a4201b0451804923e890e5ce80cb",
+      "sha_after": "sha256:fb228ca766acc39098c169d9e5df8dd9b301a4201b0451804923e890e5ce80cb",
+      "hash_unchanged": true,
+      "correction_id": "COR-0001-3b72ca",
+      "correction_links_original_sha": true
+    },
+    {
+      "manifest_id": "MAN-BOX-03-V1-002",
+      "crate_id": "BOX-03",
+      "amend_directly_blocked": true,
+      "sha_before": "sha256:3f507e1b5821be1e5e52405399a64d46b20a79fbc9076271b9cb5ca4805cb392",
+      "sha_after": "sha256:3f507e1b5821be1e5e52405399a64d46b20a79fbc9076271b9cb5ca4805cb392",
+      "hash_unchanged": true,
+      "correction_id": "COR-0002-641f40",
+      "correction_links_original_sha": true
+    }
+  ],
+  "frozen_crosscheck": [
+    {
+      "version": 0,
+      "note": "base-from-arrival",
+      "checksum": "sha256:c8ec9333d491ab83260d3853a391991151517e49826281b44d3002e50c27b94f",
+      "frozen_checksum_matches_live": true,
+      "standalone_pred_matches_live": true,
+      "photo_count": 384
+    },
+    {
+      "version": 1,
+      "note": "M1-initial-seal-update-two-venues",
+      "checksum": "sha256:0172759bc8355328288e7ef4dee208f7e97c374723fbe3fb216c13d3e8fbb81a",
+      "frozen_checksum_matches_live": true,
+      "standalone_pred_matches_live": true,
+      "photo_count": 384
+    },
+    {
+      "version": 2,
+      "note": "calibrate #1 错封签 EXH-0007 校准（M2）",
+      "checksum": "sha256:b9afd93dc33d6f694e62b645d029c64667b4177e8e2d9ffd16b7eae7b114d9df",
+      "frozen_checksum_matches_live": true,
+      "standalone_pred_matches_live": true,
+      "photo_count": 384
+    },
+    {
+      "version": 3,
+      "note": "calibrate #2 错封签 EXH-0023 校准（M3）",
+      "checksum": "sha256:d42e6da587d0b97b924f712b4973851c8d86365522973718f202ae0ea0ecaf1f",
+      "frozen_checksum_matches_live": true,
+      "standalone_pred_matches_live": true,
+      "photo_count": 384
+    }
+  ],
+  "subprocess_standalone": {
+    "returncode": 0,
+    "stdout": "frozen v3 sha256:d42e6da587d0b97b92... -> /workspace/acceptance_artifacts/frozen/standalone_v3.json",
+    "standalone_pred_matches_live_v3": true,
+    "checksum": "sha256:d42e6da587d0b97b924f712b4973851c8d86365522973718f202ae0ea0ecaf1f"
+  },
+  "checks": {
+    "ledger_duplicates_handled": true,
+    "live_m1_sharded_matches_central_within_tol": true,
+    "pre_seal_review_pool_exact": true,
+    "pre_seal_mispack_exact": true,
+    "nine_crates_sealed_at_post": true,
+    "held_crates_blocked_from_seal": true,
+    "calibration1_changes_exactly_w1_and_target": true,
+    "calibration2_changes_exactly_w2_and_target": true,
+    "versions_chain_0_to_3": true,
+    "stale_m2_submission_rejected": true,
+    "current_v3_submission_accepted": true,
+    "unsealed_24_slots_verified_on_v3": true,
+    "hard_items_still_in_review_after_calibration": true,
+    "mispack_survives_latest_verification": true,
+    "sealed_manifests_immutable": true,
+    "two_corrections_opened_for_sealed_boxes": true,
+    "all_versions_frozen_standalone_match": true,
+    "subprocess_standalone_replay_matches": true
+  },
+  "passed": true
+}

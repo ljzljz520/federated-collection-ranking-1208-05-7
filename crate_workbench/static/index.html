@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>巡展按货照编箱工作台</title>
+<style>
+  :root { --bg:#0f172a; --panel:#1e293b; --panel2:#273449; --line:#334155;
+          --txt:#e2e8f0; --dim:#94a3b8; --ok:#22c55e; --bad:#ef4444; --warn:#f59e0b; --acc:#38bdf8; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+         background:var(--bg); color:var(--txt); font-size:14px; }
+  header { padding:18px 28px; border-bottom:1px solid var(--line); display:flex;
+           align-items:baseline; gap:16px; flex-wrap:wrap; }
+  header h1 { font-size:20px; margin:0; }
+  header .sub { color:var(--dim); font-size:12.5px; }
+  #health { margin-left:auto; font-size:12.5px; color:var(--dim); }
+  #health b { color:var(--ok); }
+  main { padding:20px 28px 60px; max-width:1280px; margin:0 auto; }
+  section { background:var(--panel); border:1px solid var(--line); border-radius:12px;
+            padding:18px 20px; margin-bottom:20px; }
+  h2 { font-size:15.5px; margin:0 0 12px; display:flex; align-items:center; gap:8px; }
+  h2 .tag { font-size:11px; font-weight:400; color:var(--acc); border:1px solid var(--acc);
+            border-radius:999px; padding:1px 8px; }
+  .row { display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+  button { background:var(--panel2); color:var(--txt); border:1px solid var(--line);
+           border-radius:8px; padding:8px 14px; font-size:13px; cursor:pointer; transition:.15s; }
+  button:hover { border-color:var(--acc); color:#fff; }
+  button.primary { background:#0369a1; border-color:#0ea5e9; }
+  button.primary:hover { background:#0284c7; }
+  button.good { background:#166534; border-color:#22c55e; }
+  button.good:hover { background:#15803d; }
+  button:disabled { opacity:.5; cursor:wait; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:10px; margin-top:12px; }
+  .card { background:var(--panel2); border:1px solid var(--line); border-radius:9px; padding:12px 14px; }
+  .card .k { color:var(--dim); font-size:12px; }
+  .card .v { font-size:20px; font-weight:600; margin-top:4px; word-break:break-all; }
+  .pill { display:inline-block; padding:2px 10px; border-radius:999px; font-size:12px; margin:2px 4px 2px 0; }
+  .pill.review { background:rgba(245,158,11,.15); color:var(--warn); border:1px solid var(--warn); }
+  .pill.mispack { background:rgba(239,68,68,.15); color:var(--bad); border:1px solid var(--bad); }
+  .pill.ok { background:rgba(34,197,94,.15); color:var(--ok); border:1px solid var(--ok); }
+  .pill.crate { background:rgba(56,189,248,.12); color:var(--acc); border:1px solid var(--acc); }
+  table { width:100%; border-collapse:collapse; margin-top:10px; font-size:12.5px; }
+  th,td { text-align:left; padding:6px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { color:var(--dim); font-weight:500; }
+  .pass { color:var(--ok); font-weight:600; }
+  .fail { color:var(--bad); font-weight:600; }
+  pre { background:#0b1220; border:1px solid var(--line); border-radius:8px; padding:12px;
+        overflow:auto; max-height:420px; font-size:12px; color:#cbd5e1; }
+  .muted { color:var(--dim); }
+  .step { display:flex; gap:10px; align-items:flex-start; margin:6px 0; }
+  .step .n { flex:none; width:22px; height:22px; border-radius:50%; background:var(--acc);
+             color:#06283d; font-weight:700; display:flex; align-items:center; justify-content:center; font-size:12px; }
+  #toast { position:fixed; right:20px; bottom:20px; background:#0b1220; border:1px solid var(--acc);
+           color:var(--txt); padding:10px 16px; border-radius:8px; opacity:0; transition:.3s; pointer-events:none; max-width:420px; }
+  #toast.show { opacity:1; }
+  details { margin-top:8px; }
+  summary { cursor:pointer; color:var(--acc); font-size:13px; }
+  .crates { display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:8px; margin-top:10px; }
+  .crate { background:var(--panel2); border:1px solid var(--line); border-radius:8px; padding:10px; }
+  .crate.sealed { border-color:var(--ok); }
+  .crate.held { border-color:var(--warn); }
+  .crate h4 { margin:0 0 6px; font-size:13px; display:flex; justify-content:space-between; }
+  .slot { font-size:11.5px; color:var(--dim); padding:1px 0; }
+  .slot b { color:var(--txt); font-weight:500; }
+</style>
+</head>
+<body>
+<header>
+  <h1>巡展按货照编箱工作台</h1>
+  <span class="sub">到站照片导入 → 封签照两馆分片/集中更新 → 认货号分组装箱 → 低置信强制复核 → 落签不可变 · 补正另开单</span>
+  <span id="health">连接中…</span>
+</header>
+<main>
+
+  <section>
+    <h2>一键验收 <span class="tag">固定种子 · 可复放</span></h2>
+    <div class="row">
+      <button class="primary" onclick="runAcceptance('equivalence',this)">① 分片 vs 集中等价</button>
+      <button class="primary" onclick="runAcceptance('calibration',this)">② 校准/版本守卫/封箱两时点/补正</button>
+      <button class="primary" onclick="runAcceptance('performance',this)">③ 80站15万事件 4核性能</button>
+      <button class="good" onclick="runAcceptance('all',this)">全部跑一遍并落盘 artifacts</button>
+    </div>
+    <div id="accept-result" class="muted" style="margin-top:12px">点击任一验收按钮，结果将显示在这里。</div>
+  </section>
+
+  <section>
+    <h2>实时编箱流程 <span class="tag">进程内工作台</span></h2>
+    <div class="step"><span class="n">1</span><div>导入 210 条回执流（含 16 条重复回执 + 2 条同图换号重传），账本幂等去重。
+      <div class="row" style="margin-top:6px"><button onclick="ingestReceipts(this)">导入回执</button>
+      <span id="ingest-stats" class="muted"></span></div></div></div>
+    <div class="step"><span class="n">2</span><div>用去重后的 192 张封签照更新模型（M0 到站模型为共同起点）。
+      <div class="row" style="margin-top:6px">
+        <button onclick="updateModel('sharded',this)">两馆分片更新（H1 四批 / H2 五满批+单图尾批）</button>
+        <button onclick="updateModel('central',this)">集中逐件更新</button>
+        <button onclick="loadVersions()">刷新版本与校验和</button>
+      </div><div id="update-info" class="muted" style="margin-top:6px"></div></div></div>
+    <div class="step"><span class="n">3</span><div>按最新模型对 96 个装箱槽位逐件核验，生成编箱计划（低置信 → 待复核；高置信错号 → 误装）。
+      <div class="row" style="margin-top:6px"><button class="primary" onclick="buildPlan(this)">生成编箱计划</button>
+      <button onclick="loadSnapshot('pre_seal')">封箱前快照 T0</button></div></div></div>
+    <div id="plan-area"></div>
+    <div class="step"><span class="n">4</span><div>仅 8 槽全 verified 的箱允许落签；待核/误装箱被拒绝。
+      <div class="row" style="margin-top:6px">
+        <button class="good" onclick="sealAll(this)">封全部可封箱（9 箱 72 件）</button>
+        <button onclick="sealHeld(this)">尝试强封 BOX-02/06/08（应被拒）</button>
+        <button onclick="loadSnapshot('post_seal')">封箱后快照 T1</button>
+        <button onclick="loadManifests()">查看箱单与补正</button>
+      </div></div></div>
+    <div class="step"><span class="n">5</span><div>已落签箱单不可直接改；贴错封签经校准后只能另开补正单（验收二内含完整先后校准叙事与冻结独推对照）。
+      <div class="row" style="margin-top:6px"><button onclick="openCorrections(this)">为 BOX-01 / BOX-03 开补正单</button></div></div></div>
+    <div id="flow-area"></div>
+  </section>
+
+  <section>
+    <h2>模型版本冻结台账</h2>
+    <div id="versions" class="muted">尚未加载。</div>
+  </section>
+
+  <section>
+    <h2>世界与路由常量</h2>
+    <div id="world" class="muted">加载中…</div>
+  </section>
+</main>
+<div id="toast"></div>
+
+<script>
+const $ = s => document.querySelector(s);
+function toast(msg){ const t=$('#toast'); t.textContent=msg; t.classList.add('show');
+  clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove('show'),3600); }
+async function api(path, opts={}, btn){
+  if(btn){ btn.disabled=true; const old=btn.textContent; btn.dataset.old=old; btn.textContent='执行中…'; }
+  try{
+    const r = await fetch(path, {headers:{'Content-Type':'application/json'}, ...opts});
+    const data = await r.json();
+    if(!r.ok){ throw new Error((data.detail&&(data.detail.message||data.detail))||r.statusText); }
+    return data;
+  } catch(e){ toast('请求失败：'+e.message); throw e; }
+  finally { if(btn){ btn.disabled=false; btn.textContent=btn.dataset.old||btn.textContent; } }
+}
+function checkTable(checks){
+  let h='<table><tr><th>检查项</th><th>结果</th></tr>';
+  for(const [k,v] of Object.entries(checks||{}))
+    h+=`<tr><td>${k}</td><td class="${v?'pass':'fail'}">${v?'通过':'失败'}</td></tr>`;
+  return h+'</table>';
+}
+function esc(s){ return String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+
+async function runAcceptance(kind, btn){
+  $('#accept-result').innerHTML='<span class="muted">运行中（含模型构建与冻结独推）…</span>';
+  try{
+    if(kind==='all'){
+      const d = await api('/api/acceptance/all',{method:'POST'},btn);
+      $('#accept-result').innerHTML =
+        `<div class="grid">
+          <div class="card"><div class="k">等价验收</div><div class="v ${d.equivalence_passed?'pass':'fail'}">${d.equivalence_passed?'通过':'失败'}</div></div>
+          <div class="card"><div class="k">校准/封箱验收</div><div class="v ${d.calibration_passed?'pass':'fail'}">${d.calibration_passed?'通过':'失败'}</div></div>
+          <div class="card"><div class="k">性能验收</div><div class="v ${d.performance_passed?'pass':'fail'}">${d.performance_passed?'通过':'失败'}</div></div>
+        </div><p class="muted" style="margin-top:8px">完整报告已写入 acceptance_artifacts/（crate_*_report.json）。</p>`;
+      toast('全部验收完成：'+(d.summary.all_passed?'全部通过':'存在失败'));
+      return;
+    }
+    const d = await api(`/api/acceptance/${kind}`,{method:'POST'},btn);
+    let extra='';
+    if(kind==='equivalence'){
+      extra = `<div class="grid">
+        <div class="card"><div class="k">每件置信度最大差</div><div class="v">${d.max_item_confidence_err.toExponential(2)}</div><div class="muted">容差 ${d.tolerance}</div></div>
+        <div class="card"><div class="k">照片级预测不一致</div><div class="v">${d.photo_prediction_mismatches}</div></div>
+        <div class="card"><div class="k">待复核池</div><div class="v" style="font-size:14px">${d.review_pool_central.join('、')}</div></div>
+        <div class="card"><div class="k">可封箱货号</div><div class="v">${d.sealable_count_central} 件</div></div>
+      </div>
+      <p>分片批次：${JSON.stringify(d.routing.batch_sizes)}；单图尾批：${esc(d.routing.singleton_tail_photo_id)}；同箱拆席箱数：${d.routing.split_crates.length}</p>`;
+    }
+    if(kind==='calibration'){
+      extra = `<div class="grid">
+        <div class="card"><div class="k">封箱前待核</div><div class="v" style="font-size:14px">${d.timepoint_pre_seal.review_pool.join('、')}</div></div>
+        <div class="card"><div class="k">误装</div><div class="v" style="font-size:13px">${d.timepoint_pre_seal.mispacks.map(m=>m.slot_item_id+'→'+m.recognized_id).join('；')}</div></div>
+        <div class="card"><div class="k">封箱后箱/件</div><div class="v">${d.timepoint_post_seal.counts.crates_sealed} 箱 / ${d.timepoint_post_seal.counts.sealed_items} 件</div></div>
+        <div class="card"><div class="k">补正单 / 陈旧拒收</div><div class="v">${d.corrections.length} / ${d.stale_submission.accepted?'未拒':1}</div></div>
+      </div>
+      <details open><summary>两次校准的实质变化货号</summary><pre>${esc(JSON.stringify(d.calibrations.map(c=>({seq:c.sequence,v:c.to_version,items:c.materially_changed_items,voided:c.voided_wrong_receipt_ids})),null,2))}</pre></details>
+      <details><summary>24 个未封槽位 M3 逐件核验</summary><pre>${esc(JSON.stringify(d.latest_unsealed_verification,null,1))}</pre></details>
+      <details><summary>冻结独推 / 子进程对照</summary><pre>${esc(JSON.stringify(d.frozen_crosscheck,null,1))}
+子进程：${esc(JSON.stringify(d.subprocess_standalone))}</pre></details>`;
+    }
+    if(kind==='performance'){
+      const ms=d.manifest_summary;
+      extra = `<div class="grid">
+        <div class="card"><div class="k">最大耗时</div><div class="v ${d.elapsed_ms_max<=d.config.limit_ms?'pass':'fail'}">${d.elapsed_ms_max.toFixed(1)} ms</div><div class="muted">预算 ${d.config.limit_ms} ms · ${d.config.workers} 核</div></div>
+        <div class="card"><div class="k">三次耗时</div><div class="v" style="font-size:15px">${d.elapsed_ms_runs.map(x=>x.toFixed(0)).join(' / ')} ms</div></div>
+        <div class="card"><div class="k">当前在箱</div><div class="v">${ms.boxed_items} 件</div><div class="muted">通过核验 ${ms.verified_boxed_items} · 待核 ${ms.review_pool_size}</div></div>
+        <div class="card"><div class="k">事件/站/箱</div><div class="v" style="font-size:15px">${d.config.events} / ${d.config.stations} / ${d.config.crates}</div></div>
+      </div>`;
+    }
+    $('#accept-result').innerHTML =
+      `<h3 style="margin:6px 0">${d.scenario} — <span class="${d.passed?'pass':'fail'}">${d.passed?'全部检查通过':'存在失败'}</span></h3>
+       ${extra}${checkTable(d.checks)}
+       <details><summary>完整 JSON</summary><pre>${esc(JSON.stringify(d,null,1).slice(0,200000))}</pre></details>`;
+  } catch(e){ $('#accept-result').innerHTML=`<p class="fail">验收运行失败：${esc(e.message)}</p>`; }
+}
+
+async function refreshHealth(){
+  try{ const h=await api('/api/health'); $('#health').innerHTML=`服务在线 · 当前模型 v<b>${h.current_model}</b>`; }
+  catch(e){ $('#health').innerHTML='<span class="fail">服务离线</span>'; }
+}
+async function loadWorld(){
+  try{
+    const w=await api('/api/world');
+    $('#world').innerHTML = `<div class="grid">
+      <div class="card"><div class="k">实物 / 箱</div><div class="v">${w.n_items} / ${w.n_crates}</div></div>
+      <div class="card"><div class="k">硬噪声待核货号</div><div class="v" style="font-size:14px">${w.hard_items.join('、')}</div></div>
+      <div class="card"><div class="k">错封签映射</div><div class="v" style="font-size:13px">${Object.entries(w.wrong_seals).map(([a,b])=>a+' 误贴 '+b).join('；')}</div></div>
+      <div class="card"><div class="k">回执流 / 重复回执 / 同图重传</div><div class="v" style="font-size:15px">${w.receipt_stream_size} / ${w.duplicate_receipt_ids.length} / ${w.content_retry_photo_ids.length}</div></div>
+    </div>
+    <p class="muted" style="margin-top:8px">路由：${esc(w.routing.rule)}；各席照片 ${JSON.stringify(w.routing.seat_photo_count)}；
+    批次大小 ${JSON.stringify(w.routing.batch_sizes)}；同箱拆两席的箱：${w.routing.split_crates.join('、')}</p>`;
+  }catch(e){ $('#world').textContent='世界信息加载失败：'+e.message; }
+}
+async function ingestReceipts(btn){
+  try{ const d = await api('/api/receipts/ingest',{method:'POST'},btn); renderIngest(d); }catch(e){}
+}
+async function renderIngest(d){
+  $('#ingest-stats').textContent = `回执提交 ${d.ledger_stats.submitted} 条：受理 ${d.ledger_stats.accepted_receipts}，
+    重复回执丢弃 ${d.ledger_stats.duplicate_receipts}，同图重传丢弃 ${d.ledger_stats.duplicate_photos}，唯一照片 ${d.ledger_stats.unique_photos}`;
+  toast('回执导入完成，幂等去重生效');
+}
+async function updateModel(mode, btn){
+  try{ const d=await api('/api/model/update',{method:'POST',body:JSON.stringify({mode})},btn);
+    $('#update-info').innerHTML=`已生成 <b>v${d.version}</b>（${d.mode}）校验和 <code>${esc(d.checksum)}</code>；有效照片 ${d.history_tail.valid_photos} 张`;
+    toast(`模型 v${d.version} 更新完成`); loadVersions(); }catch(e){}
+}
+async function loadVersions(){
+  try{ const d=await api('/api/model/versions');
+    $('#versions').innerHTML = `<p>当前有效版本：<b>v${d.current_version}</b>；累计拒收旧模型提交：<b>${d.stale_dropped}</b></p>
+      <table><tr><th>版本</th><th>说明</th><th>模型校验和 / 冻结校验和</th></tr>
+      ${d.versions.map(v=>`<tr><td>v${v.version}${v.parent_version!=null?' ← v'+v.parent_version:''}</td><td>${esc(v.note)}</td>
+        <td><code>${esc(v.checksum.slice(0,46))}…</code><br><span class="muted">冻结件一致：${v.checksum===v.frozen_checksum?'是':'否'}</span></td></tr>`).join('')}</table>`;
+  }catch(e){}
+}
+function renderPlan(p){
+  const review=p.review_pool.map(i=>`<span class="pill review">待核 ${i}</span>`).join('') || '<span class="pill ok">无</span>';
+  const mis=p.mispacks.map(m=>`<span class="pill mispack">${m.crate_id} ${m.slot_item_id}→${m.recognized_id} (${m.confidence})</span>`).join('') || '<span class="pill ok">无</span>';
+  const crates = p.verdicts.reduce((acc,v)=>{ (acc[v.crate_id]||=[]).push(v); return acc; },{});
+  const crateHtml = Object.entries(crates).map(([cid,vs])=>{
+    const held = vs.some(v=>v.status!=='verified');
+    return `<div class="crate ${held?'held':''}"><h4><span>${cid}</span><span class="${held?'fail':'pass'}">${held?'留箱核查':'可封'}</span></h4>
+      ${vs.map(v=>`<div class="slot">${v.item_id} → <b>${v.recognized_id}</b> ${v.confidence.toFixed(3)} · ${v.status==='verified'?'核验通过':v.status==='mispack'?'误装':'低置信复核'}</div>`).join('')}</div>`;
+  }).join('');
+  $('#plan-area').innerHTML = `<div class="card" style="margin-top:12px">
+    <div class="k">模型 v${p.model_version} · 阈值 ${p.threshold}</div>
+    <p style="margin:8px 0 4px"><b>待复核池（置信度偏低，必须人工复核，不准封箱）</b><br>${review}</p>
+    <p style="margin:8px 0 4px"><b>误装（高置信错号）</b><br>${mis}</p>
+    <p class="muted">可封箱 ${p.sealable_crates.length} 箱：${p.sealable_crates.join('、')}；留箱 ${p.held_crates.length} 箱：${p.held_crates.join('、')}</p>
+    <div class="crates">${crateHtml}</div></div>`;
+}
+async function buildPlan(btn){ try{ renderPlan(await api('/api/plan',{method:'POST'},btn)); toast('编箱计划已生成'); }catch(e){} }
+async function sealAll(btn){
+  try{ const d=await api('/api/crates/seal',{method:'POST',body:JSON.stringify({})},btn);
+    toast(`已落签 ${d.sealed.length} 箱：${d.manifest_ids.join(', ')}`); loadManifests(); }catch(e){ toast('封箱被拒：'+e.message); }
+}
+async function sealHeld(btn){
+  try{ await api('/api/crates/seal',{method:'POST',body:JSON.stringify({crate_idxs:[1,5,7]})},btn);
+    toast('异常：留箱竟然封箱成功'); }catch(e){ toast('已按纪律拒绝强封：'+e.message); }
+}
+async function loadSnapshot(tp){
+  try{ const s=await api(`/api/snapshot/${tp}`);
+    const rows = s.crates.map(c=>`<tr><td>${c.crate_id}</td><td>${c.sealed?'<span class="pass">已落签 '+esc(c.manifest_id)+'</span>':'<span class="pill review">未封</span>'}</td>
+      <td>${c.slots.map(x=>`${x.slot_item_id}→${x.recognized_id}(${x.confidence.toFixed(2)})`).join('<br>')}</td></tr>`).join('');
+    $('#flow-area').innerHTML = `<details open><summary>时点快照 ${s.timepoint}（模型 v${s.model_version}）</summary>
+      <p class="muted">${esc(s.note)}</p>
+      <p>待核：${s.review_pool.join('、')||'无'}；误装：${s.mispacks.map(m=>m.slot_item_id+'→'+m.recognized_id).join('；')||'无'}</p>
+      <p>计数：${JSON.stringify(s.counts)}</p>
+      <table><tr><th>箱</th><th>落签状态</th><th>箱内实物逐槽识别</th></tr>${rows}</table></details>`;
+    toast(`快照 ${tp} 已渲染`);
+  }catch(e){}
+}
+async function loadManifests(){
+  try{ const d=await api('/api/manifests');
+    $('#flow-area').innerHTML = `<details open><summary>箱单台账（${d.manifests.length}）与补正单（${d.corrections.length}）</summary>
+      <table><tr><th>箱单</th><th>箱</th><th>模型</th><th>内容哈希</th><th>封签令牌</th></tr>
+      ${d.manifests.map(m=>`<tr><td>${esc(m.manifest_id)}</td><td>${m.crate_id}</td><td>v${m.model_version}</td>
+        <td><code>${esc(m.content_sha256.slice(0,34))}…</code></td><td><code>${esc(m.seal_token.slice(0,28))}…</code></td></tr>`).join('')}</table>
+      ${d.corrections.length?`<h3>补正单</h3><pre>${esc(JSON.stringify(d.corrections,null,1))}</pre>`:''}</details>`;
+  }catch(e){}
+}
+async function openCorrections(btn){
+  try{
+    const ms = await api('/api/manifests');
+    const targets = ms.manifests.filter(m=>m.crate_id==='BOX-01'||m.crate_id==='BOX-03');
+    if(!targets.length){ toast('请先在第 4 步封箱（BOX-01/BOX-03 是首批可封箱）'); return; }
+    const out=[];
+    for(const m of targets){
+      out.push(await api('/api/corrections',{method:'POST',body:JSON.stringify({
+        manifest_id:m.manifest_id,
+        reason:`封签贴错校准补正：${m.crate_id} 内错封实物经先后校准以最新模型为准，原箱单哈希冻结不变`,
+        changes:[{type:'seal_label_correction', crate_id:m.crate_id, original_manifest_sha:m.content_sha256}],
+        model_version:1})},btn));
+    }
+    toast(`已开 ${out.length} 张补正单，原箱单未被改写`); loadManifests();
+  }catch(e){}
+}
+refreshHealth(); loadWorld(); loadVersions();
+setInterval(refreshHealth, 15000);
+</script>
+</body>
+</html>

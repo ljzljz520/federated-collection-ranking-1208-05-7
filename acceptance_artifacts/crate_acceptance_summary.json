@@ -1,0 +1,10 @@
+{
+  "generated_at": "2026-12-10T00:39:24+0000",
+  "artifacts_dir": "/workspace/acceptance_artifacts",
+  "equivalence_passed": true,
+  "calibration_passed": true,
+  "performance_passed": true,
+  "max_item_confidence_err": 0.0,
+  "perf_elapsed_ms_max": 83.545,
+  "all_passed": true
+}
